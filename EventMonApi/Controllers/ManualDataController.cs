@@ -1,0 +1,122 @@
+﻿using EventMonApi.Models;
+using EventMonApi.Models.DataAnalytics;
+using EventMonApi.Services;
+using EventMonApi.Tools.ErrorHandling;
+using Microsoft.Ajax.Utilities;
+using OSIsoft.AF;
+using OSIsoft.AF.Asset;
+using OSIsoft.AF.EventFrame;
+using OSIsoft.AF.Search;
+using OSIsoft.AF.Time;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Web;
+using System.Web.Http;
+using System.Web.Http.Cors;
+
+namespace EventMonApi.Controllers
+{
+    //[Authorize]
+   // [EnableCors(origins: "http://localhost:4200", headers: "*", methods: "*")]
+    public class ManualDataController : ApiController
+    {
+
+        private PISystem PISystem;
+        private AFDatabase AFDB;
+        private IAFData afData;
+        public ManualDataController()
+        {
+            // Get the PISystem once and share within the application.
+            if (PISystem == null)
+                PISystem = new PISystems().DefaultPISystem;
+            try
+            {
+                AFDB = PISystem.Databases["ArretsCimat"];
+                AFDB.Refresh();
+                afData = new AFData();
+            }
+            catch (Exception e)
+            {
+
+                throw e;
+            }
+
+        }
+
+        [HttpGet]
+        [Route("api/shapes", Name = "GetManualDataShapes")]
+        public IHttpActionResult GetManualDataShapes(string query)
+        {            
+            try
+            {
+
+                var res = afData.GetManualDataShapes(query, AFDB);
+
+                return Ok(ServiceResult<IEnumerable<ManualDataShape>>.Success(res));
+            }
+            catch (Exception ex)
+            {
+                return Content(HttpStatusCode.InternalServerError, ServiceResult<string>.Failure(ex.Message));
+            }
+        }
+
+
+        [HttpGet]
+        [Route("api/entries", Name = "GetEntries")]
+        public IHttpActionResult GetEntries(string query)
+        {            
+            try
+            {
+
+                var res = afData.GetDataEntryShape(query, AFDB);
+
+                return Ok(ServiceResult<EntryDataValues>.Success(res));
+            }
+            catch (Exception ex)
+            {
+                return Content(HttpStatusCode.InternalServerError, ServiceResult<string>.Failure(ex.Message));
+            }
+        }
+
+
+        [HttpGet]
+        [Route("api/entries/last", Name = "GetLastEntries")]
+        public IHttpActionResult GetLastEntries(string query)
+        {
+            try
+            {
+
+                var res = afData.GetLastDataEntries(query, AFDB);
+
+                return Ok(ServiceResult<IEnumerable<SimpleDataSet>>.Success(res));
+            }
+            catch (Exception ex)
+            {
+                return Content(HttpStatusCode.InternalServerError, ServiceResult<string>.Failure(ex.Message));
+            }
+        }
+
+        [HttpPost]
+        [Route("api/entries", Name = "SaveEntries")]
+        public IHttpActionResult SaveEntries([FromBody] EntryDataValues entries) {
+        
+            try
+            {
+                var attributes = afData.GetAFAttributesMap(entries.Query, AFDB);
+                var afvalues = afData.CreateAFValues(attributes, entries.Values, new AFTime(entries.TimeStamp));
+                var storingResult = afData.StoreValues(afvalues);
+
+                return Ok(ServiceResult<bool>.Success(storingResult));
+            }
+            catch (Exception ex)
+            {
+                return Content(HttpStatusCode.InternalServerError, ServiceResult<string>.Failure(ex.Message));
+            }
+        }
+
+        
+    }
+}

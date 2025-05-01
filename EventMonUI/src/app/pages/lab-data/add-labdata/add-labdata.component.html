@@ -1,0 +1,108 @@
+<app-page-title [title]="'Ajout d’analyses laboratoire'" [pagetitle]="'Saisies des donnees manuelles'"></app-page-title>
+
+<div class="card" id="ordersTable">
+    <div class="card-body">
+        <div class="grid grid-cols-subgrid gap-5 md:grid-cols-2 xl:grid-cols-12">
+            @for (header of headers; track $index) {
+            <div class="xl:col-span-4">
+                <div class="md:flex md:items-center mb-6">
+                    @if(dropdownOptions[$index]?.length > 0){
+
+                    <div class="md:w-2/5">
+                        <label for="inputValue" class="inline-block mb-2 text-base font-medium">{{header}}</label>
+                    </div>
+                    <div class="md:w-3/5">
+                        <ng-select [items]="dropdownOptions[$index]" [(ngModel)]="selectedValues[$index]"
+                            [placeholder]="'Choose ' + header" (change)="onDropdownChange($index, header, $event)">
+                            <ng-template ng-optgroup-tmp let-item="item">
+                                {{ item }}
+                            </ng-template>
+                        </ng-select>
+                    </div>
+                    }
+                </div>
+            </div><!--end col-->
+
+            }
+
+            @if(selectedValues[4] != null)
+            {
+            <div class="xl:col-span-4">
+                <div class="md:flex md:items-center mb-6">
+                    <button type="button" (click)="getSavedEntries()"
+                        class="mr-1 items-center justify-center size-[37.5px] p-0 text-white btn bg-green-500 border-green-500 hover:text-white hover:bg-green-600 hover:border-green-600 focus:text-white focus:bg-green-600 focus:border-green-600 focus:ring focus:ring-green-100 active:text-white active:bg-green-600 active:border-green-600 active:ring active:ring-green-100 dark:ring-green-400/20"><i
+                            class="ri-search-line"></i></button>
+                    <button type="button" (click)="exportToExcel('filename')"
+                    class="mr-1 items-center justify-center size-[37.5px] p-0 text-white btn bg-green-500 border-green-500 hover:text-white hover:bg-green-600 hover:border-green-600 focus:text-white focus:bg-green-600 focus:border-green-600 focus:ring focus:ring-green-100 active:text-white active:bg-green-600 active:border-green-600 active:ring active:ring-green-100 dark:ring-green-400/20">
+                    <i class="ri-file-excel-2-line"></i></button>
+                    <button type="button" (click)="addNewItem()" type="button"
+                        class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20"><lucide-angular
+                            name="plus" [class]="'inline-block size-4'"></lucide-angular> <span class="align-middle">
+                            Ajouter une analyse</span></button>
+                </div>
+            </div>}
+
+        </div>
+        <!-- <div class="grid grid-rows-3 grid-flow-col"> -->
+        <!-- <div class="grid grid-cols-1 gap-4 mb-5 lg:grid-cols-12 xl:grid-cols-12">
+            <div class="col-span-3">
+                <div class="relative">
+                    <ng-select [items]="dataShapes" bindLabel="name" [(ngModel)]="selectedShape"
+                        placeholder="Choisir un equipement" (change)="onDataShapeChange($event)">
+                        <ng-template ng-optgroup-tmp let-item="item">
+                            {{item.name || 'Unnamed group'}}
+                        </ng-template>
+                    </ng-select>
+                </div>
+            </div>
+            @if(selectedShape.id != ''){
+            <div class="xl:col-span-3 xl:col-start-10">
+             
+                <div class="ltr:lg:text-right rtl:lg:float-left">
+
+                    <button type="button" (click)="getSavedEntries()"
+                        class="mr-1 items-center justify-center size-[37.5px] p-0 text-white btn bg-green-500 border-green-500 hover:text-white hover:bg-green-600 hover:border-green-600 focus:text-white focus:bg-green-600 focus:border-green-600 focus:ring focus:ring-green-100 active:text-white active:bg-green-600 active:border-green-600 active:ring active:ring-green-100 dark:ring-green-400/20"><i
+                            class="ri-search-line"></i></button>
+
+                    <button type="button" (click)="addNewItem()" type="button"
+                        class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20"><lucide-angular
+                            name="plus" [class]="'inline-block size-4'"></lucide-angular> <span class="align-middle">
+                            Ajouter une ligne</span></button>
+                </div>
+            </div>
+            }
+        </div> -->
+
+    </div>
+</div>
+<div class="card" id="ordersTable">
+    <div class="card-body">
+
+        <div class="lg:grid-cols-2 xl:grid-cols-12 gap-2 mt-4 container relative overflow-hidden" id="demo-container">
+            @if(loadGrid){
+
+            <angular-slickgrid gridId="grid1" [columnDefinitions]="columnDefinitions" [gridOptions]="gridOptions"
+                [dataset]="dataset" (onAngularGridCreated)="angularGridReady($event)">
+            </angular-slickgrid>
+
+            }
+
+
+        </div>
+        @if(loadGrid){
+
+        <!--end grid-->
+        <div class="lg:grid-cols-2 xl:grid-cols-12 gap-2 mt-4">
+            <button type="reset"
+                class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-700 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Reset</button>
+            <button type="button" (click)="saveEntries()"
+                class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">Enregistrer</button>
+        </div>
+        }
+        <!-- </div> -->
+        <!-- </div> -->
+
+
+
+    </div>
+</div>

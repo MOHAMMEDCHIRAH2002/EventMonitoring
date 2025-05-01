@@ -1,0 +1,80 @@
+<app-page-title [title]="'Tableau de bord'" [pagetitle]="'Dashboard mensuel'"></app-page-title>
+
+
+
+<div class="card" id="ordersTable">
+    <div class="grow p-2">
+        <h5 class="text-16">Atelier</h5>
+    </div>
+    <div class="card-body">
+        <div class="grid grid-cols-1 gap-4 mb-5 lg:grid-cols-2 xl:grid-cols-12">
+            <div class="xl:col-span-3">
+                <div class="relative">
+                    <ng-select [items]="equipments" bindLabel="name" [(ngModel)]="selectedEquipment"
+                        placeholder="Choisir un equipement">
+                        <ng-template ng-optgroup-tmp let-item="item">
+                            {{item.name || 'Unnamed group'}}
+                        </ng-template>
+                    </ng-select>
+                </div>
+            </div><!--end col-->
+            <div class="xl:col-span-2">
+                <div class="relative">
+                    <input type="text" name="startTime" [(ngModel)]="query.startTime" mwlFlatpickr
+                        [flatpickrOptions]="flatpickrOptions"
+                        class="ltr:pl-8 rtl:pr-8 search form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200"
+                        placeholder="Date de debut" autocomplete="off">
+                    <lucide-angular name="calendar-days"
+                        [class]="'inline-block size-4 absolute ltr:left-2.5 rtl:right-2.5 top-2.5 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-600'"></lucide-angular>
+                </div>
+            </div><!--end col-->
+            <div class="xl:col-span-2">
+                <div class="relative">
+                    <input type="text" name="endTime" [(ngModel)]="query.endTime" mwlFlatpickr
+                        [flatpickrOptions]="{'enableTime':true,'dateFormat':'Y-m-d H:i'}"
+                        class="ltr:pl-8 rtl:pr-8 search form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200"
+                        placeholder="Date de fin" autocomplete="off">
+                    <lucide-angular name="calendar-days"
+                        [class]="'inline-block size-4 absolute ltr:left-2.5 rtl:right-2.5 top-2.5 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-600'"></lucide-angular>
+                </div>
+            </div><!--end col-->
+            <div class="xl:col-span-2">
+                <!-- <div class="ltr:lg:text-right rtl:lg:float-left">
+                </div> -->
+                <div class="ltr:lg:text-right rtl:lg:float-left">
+                    <button type="button" (click)="loadCharts()"
+                        class="mr-1 items-center justify-center size-[37.5px] p-0 text-white btn bg-green-500 border-green-500 hover:text-white hover:bg-green-600 hover:border-green-600 focus:text-white focus:bg-green-600 focus:border-green-600 focus:ring focus:ring-green-100 active:text-white active:bg-green-600 active:border-green-600 active:ring active:ring-green-100 dark:ring-green-400/20"><i
+                            class="ri-search-line"></i></button>
+                </div>
+            </div>
+        </div><!--col grid-->
+        <div class="overflow-x-auto">
+
+
+        </div>
+
+    </div>
+</div>
+@if(loaded) {
+<div class="grid grid-cols-12">
+    <div class="col-span-6 card">
+        <app-availability-chart [data]="availabilityData"> </app-availability-chart>
+    </div>
+    @if(paretoData.length > 0) {
+    <div class="col-span-6 card">
+        <app-pareto-chart [durationData]="paretoData[0]" [countData]="paretoData[1]"></app-pareto-chart>
+        <!-- <div class="container mx-auto">
+            <h2 class="text-xl font-bold mb-4">Pareto des Causes d’Arrêt</h2>
+            <canvas #paretoChart></canvas>
+          
+            <h2 class="text-xl font-bold mt-8 mb-4">MTBF</h2>
+            <canvas #mtbfChart></canvas>
+          
+            <h2 class="text-xl font-bold mt-8 mb-4">Disponibilité</h2>
+            <canvas #availabilityChart></canvas>
+          </div> -->
+    </div>
+    }
+</div>
+
+}
