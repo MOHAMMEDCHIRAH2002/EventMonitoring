@@ -1,4 +1,7 @@
 # EventMon Installation
+Make sure the following IIS modules are installed:
+  - IIS CORS Module
+  - URL Rewrite
 
 Unzip Application folder and copy to App location (Default location : C:\inetpub\wwwroot)
 
