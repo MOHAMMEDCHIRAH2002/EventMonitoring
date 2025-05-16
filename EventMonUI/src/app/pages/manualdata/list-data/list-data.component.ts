@@ -26,7 +26,7 @@ export class ListDataComponent {
     this.columns = [
       { name: 'Name', prop: 'name' }
     ];
-    console.log(this.LastValues);
+    //console.log(this.LastValues);
     // If we have data, process it
     if (this.LastValues?.length > 0) {
       // Assuming all DataSeries have the same keys in their DataPoints

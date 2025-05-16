@@ -7,7 +7,7 @@ import { Observable, of } from 'rxjs';
 })
 export class ChartDashboardService {
 
-  private apiUrl = 'https://api.example.com/charts'; 
+  //private apiUrl = 'https://api.example.com/charts'; 
 
   constructor(private http: HttpClient) {}
 

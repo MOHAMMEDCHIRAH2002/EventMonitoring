@@ -77,7 +77,7 @@ export class AddLabdataComponent {
   }
 
   angularGridReady(event: any) {
-    //console.log(angularGrid);
+    ////console.log(angularGrid);
     const angularGrid = event.detail;
     this.angularGrid = angularGrid;
     this.dataView = angularGrid.dataView;
@@ -101,12 +101,12 @@ export class AddLabdataComponent {
     const dataset = this.angularGrid.dataView.getItems();
     let highestId = 0;
     const newItem1 = LabDataEntry.From(dataset.length+1, this.selectedShape, this.dataEntry);
-    console.log("newitem ",newItem1);
+    //console.log("newitem ",newItem1);
     //const newItem2 = this.createNewItem(2);
     
     // single insert
     this.angularGrid.gridService.addItem(newItem1, { position: insertPosition, highlightRow: true });
-    console.log(this.dataset);
+    //console.log(this.dataset);
     // OR multiple inserts
     // this.angularGrid.gridService.addItems([newItem1, newItem2], { position: insertPosition });
   }
@@ -133,7 +133,7 @@ export class AddLabdataComponent {
 
 
   async saveEntries() {
-    console.log(this.dataset);
+    //console.log(this.dataset);
     //const items = this.angularGrid.dataView.getItems() as LabDataEntry[];
     const query$ = this.apiService.saveEntries(this.dataset);
     const data = await this.apiResolver.Process(query$);     
@@ -151,7 +151,7 @@ export class AddLabdataComponent {
 
     //let query = `Element:{Name:'${this.selectedShape.name}'}`;
     this.setSelectedShape($event);
-    //console.log(this.selectedShape);
+    ////console.log(this.selectedShape);
     let query = this.selectedShape.eventFrameTemplate;
     const entriesQuery$ = this.apiService.getEntry(query);
     const data = await this.apiResolver.Process(entriesQuery$);     
@@ -222,7 +222,7 @@ export class AddLabdataComponent {
     } else {
         // Handle the case where no match is found
         // Perhaps set to null, or throw an error, or keep the previous value
-        console.log(this.dataShapes);
+        //console.log(this.dataShapes);
     }
   }
   // Check if a row matches the selected values up to the current level

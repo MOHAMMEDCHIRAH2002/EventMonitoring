@@ -470,7 +470,7 @@ function refreshCallbacks() {
             Array.from(itemValues).forEach(function (x) {
                 var deleteid = new DOMParser().parseFromString(x._values.ID, "text/html");
                 var isdeleteid = deleteid.body.querySelector("a").innerText.trim();
-                console.log('+++ ', isdeleteid, removeitemId);
+                //console.log('+++ ', isdeleteid, removeitemId);
                 if (isdeleteid == removeitemId) {
                     document.getElementById("delete-record").addEventListener("click", function () {
                         employeeTable.remove("ID", deleteid.body.innerHTML);

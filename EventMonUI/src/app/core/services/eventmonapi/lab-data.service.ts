@@ -21,13 +21,13 @@ export class LabDataService extends ApiService {
 
   public getDataShapes(query: string): Observable<Result<LabDataShape[]>> {
     const encodedQuery = encodeURIComponent(query);
-    const url = `${this.sysSettings.piwebapiurl}/${this.sysSettings.labdatashapes}?query=${encodedQuery}`;
+    const url = `${this.apiUrl}/${this.sysSettings.labdatashapes}?query=${encodedQuery}`;
     return this.get<LabDataShape[]>(url);//.pipe(map(res => Object.assign(new ManualDataShape()[], res as ManualDataShape[])));
   }
 
   public getDataTableCriteria(query: string): Observable<Result<LabDataCriteriaTable>> {    
     const encodedQuery = encodeURIComponent(query);
-    const url = `${this.sysSettings.piwebapiurl}/${this.sysSettings.labdatacriterias}?query=${encodedQuery}`;
+    const url = `${this.apiUrl}/${this.sysSettings.labdatacriterias}?query=${encodedQuery}`;
     return this.get<LabDataCriteriaTable>(url);//.pipe(map(res => Object.assign(new ManualDataShape()[], res as ManualDataShape[])));
   }
 
@@ -35,20 +35,20 @@ export class LabDataService extends ApiService {
     // Encode the query string to ensure it's safe to include in a URL
     const queryString = new URLSearchParams(this.ToRecordString(query)).toString()
     const encodedQuery = encodeURIComponent(queryString);
-    const url = `${this.sysSettings.piwebapiurl}/${this.sysSettings.labdataentries}?${queryString}`;
+    const url = `${this.apiUrl}/${this.sysSettings.labdataentries}?${queryString}`;
     return this.get<LabDataEntry[]>(url);//.pipe(map(res => new DataEntryValues(res)));
   }
 
   public getEntry(query: string): Observable<Result<LabDataEntry>> {
     // Encode the query string to ensure it's safe to include in a URL
     const encodedQuery = encodeURIComponent(query);
-    const url = `${this.sysSettings.piwebapiurl}/${this.sysSettings.labdataentry}?query=${encodedQuery}`;
+    const url = `${this.apiUrl}/${this.sysSettings.labdataentry}?query=${encodedQuery}`;
     return this.get<LabDataEntry>(url).pipe(map(this.MapToNew(LabDataEntry)));
   }
 
 
   public saveEntries(entries: LabDataEntry[]): Observable<Result<any>> {
-    const url = `${this.sysSettings.piwebapiurl}/${this.sysSettings.labdataentries}`;
+    const url = `${this.apiUrl}/${this.sysSettings.labdataentries}`;
     return this.post(url, entries);
   }
 

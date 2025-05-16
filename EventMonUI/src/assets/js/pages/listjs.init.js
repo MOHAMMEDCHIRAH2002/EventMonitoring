@@ -395,7 +395,7 @@ function deleteMultiple() {
     if (ids_array.length > 0) {
         if (confirm('Are you sure you want to delete this?')) {
             ids_array.forEach(function (id) {
-                console.log('+++ id', id);
+                //console.log('+++ id', id);
                 // Assuming customerList.remove is a valid method to remove a single record
                 customerList.remove("id", `<a href="javascript:void(0);" class="fw-medium id">${id}</a>`);
             });

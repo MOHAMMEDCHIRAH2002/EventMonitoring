@@ -71,7 +71,7 @@ export class LabDataEntry {
   
   public isDateTime(colname: string): boolean{
     const condition = this.columnStatusMap.has(colname) && this.columnStatusMap.get(colname) === ColumnStatus.DatTime;
-    console.log(colname, condition);
+    //console.log(colname, condition);
     return condition;
   }
 

@@ -9,7 +9,6 @@ import { NgxDatatableModule } from '@siemens/ngx-datatable';
 import { MDModalModule } from '../../../Component/modals';
 import { LUCIDE_ICONS, LucideAngularModule, LucideIconProvider, icons } from 'lucide-angular';
 import { NGXPagination } from '../../../Component/pagination';
-import { EventsOldService, EventsService } from '../../../core/services/eventmonapi/events.service';
 import { StopEvent, EventQuery, Equipment } from '../../../store/Events/events.model';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { FormsModule } from '@angular/forms';
@@ -18,6 +17,7 @@ import { ResponseResolver } from '../../../core/services/api.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DataBusService } from '../../../core/services/data-bus.service';
 import { ModalService } from '../../../Component/modals/modal.service';
+import { EventsService } from '../../../core/services/eventmonapi/events.service';
 //import { ExcelExportService } from '@slickgrid-universal/excel-export';
 
 @Component({
@@ -116,7 +116,7 @@ export class ListEventsComponent implements OnInit{
     this.EventToDeleteId = "";
   }
   onEdit(arg0: StopEvent):void {
-    console.log(arg0);
+    //console.log(arg0);
     this.databus.emit<StopEvent>(arg0, arg0.id);
     this.databus.emit<Equipment>(this.selectedEquipment, "equipment");
     this.router.navigateByUrl(`events/edit/${arg0['id']}`);

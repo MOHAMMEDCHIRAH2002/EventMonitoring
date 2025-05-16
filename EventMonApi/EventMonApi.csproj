@@ -276,6 +276,7 @@
     <Compile Include="Services\IAFSecurity.cs" />
     <Compile Include="Services\IDataAnalytics.cs" />
     <Compile Include="Tools\BizopsAuthorizeAttribute.cs" />
+    <Compile Include="Tools\AppConfigHelper.cs" />
     <Compile Include="Tools\ErrorHandling\ServiceResult.cs" />
     <Compile Include="Tools\JwtAuthorizeAttribute.cs" />
   </ItemGroup>

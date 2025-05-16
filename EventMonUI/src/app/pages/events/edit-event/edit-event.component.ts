@@ -45,13 +45,13 @@ export class EditEventComponent implements OnInit {
 
   async ngOnInit() {
     this.eventId = this.route.snapshot.params['id'];
-    console.log(this.eventId);
-    console.log(this.route.snapshot.params['id']);
+    //console.log(this.eventId);
+    //console.log(this.route.snapshot.params['id']);
     //this.getEquipments();
     
       const query$ = this.apiService.GetEvent(this.eventId);
       const data = await this.apiResolver.Process(query$); 
-      console.log(data);
+      //console.log(data);
     this.loadEventDetails(data);
   }
 
@@ -130,7 +130,7 @@ export class EditEventComponent implements OnInit {
 
   async saveEvent() {
     const query$ = this.apiService.UpdateEvent(this.newStopEvent);
-    console.log('edit',this.newStopEvent)
+    //console.log('edit',this.newStopEvent)
     await this.apiResolver.Process(query$);
     this.loadEventsReport();
    

@@ -1,5 +1,6 @@
 export const environment = {
   production: true,
+  apiUrl:'/',
   defaultauth: 'fakebackend',
   firebaseConfig: {
     apiKey: '',

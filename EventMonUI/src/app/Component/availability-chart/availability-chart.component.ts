@@ -31,7 +31,7 @@ export class AvailabilityChartComponent  implements OnInit , OnChanges {
   }
   
   private updateChart(data: DataSeries) {
-    console.log(data.name);
+    //console.log(data.name);
     this.chartOptions = {
       series: [{
         name: data.name,

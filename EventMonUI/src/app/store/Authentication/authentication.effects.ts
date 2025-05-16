@@ -44,12 +44,12 @@ export class AuthenticationEffects {
     ofType(login),
     exhaustMap(({ email, password }) => {
       if (environment.defaultauth === "fakebackend") {
-        return this.AuthfakeService.signIn().pipe(tap(console.log),
+        return this.AuthfakeService.signIn().pipe(
           map((user) => {
             if (user) {
-              console.log(sessionStorage.getItem('currentUser'));
-              console.log(sessionStorage.getItem('token'));
-              console.log(sessionStorage.getItem('currentRoles'));
+              //console.log(sessionStorage.getItem('currentUser'));
+              //console.log(sessionStorage.getItem('token'));
+              //console.log(sessionStorage.getItem('currentRoles'));
               this.router.navigate(['/']);
             }
             return loginSuccess({ user });

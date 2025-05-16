@@ -1,6 +1,7 @@
 ﻿using EventMonApi.Models;
 using EventMonApi.Models.DataAnalytics;
 using EventMonApi.Services;
+using EventMonApi.Tools;
 using EventMonApi.Tools.ErrorHandling;
 using Microsoft.Ajax.Utilities;
 using OSIsoft.AF;
@@ -31,10 +32,10 @@ namespace EventMonApi.Controllers
         {
             // Get the PISystem once and share within the application.
             if (PISystem == null)
-                PISystem = new PISystems().DefaultPISystem;
+                PISystem = new PISystems()[AppConfigHelper.PISystem];
             try
             {
-                AFDB = PISystem.Databases["ArretsCimat"];
+                AFDB = PISystem.Databases[AppConfigHelper.AFDatabase];
                 AFDB.Refresh();
                 afData = new AFData();
             }

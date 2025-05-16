@@ -63,7 +63,7 @@ export class AddDataComponent {
     this.LastValues = [];
     const query2$ = this.apiService.getLastEntries(query);
     this.LastValues = await this.apiResolver.Process(query2$);  
-    console.log(this.LastValues);
+    //console.log(this.LastValues);
     
     
   }

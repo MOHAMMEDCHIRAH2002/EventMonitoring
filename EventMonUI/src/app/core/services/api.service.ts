@@ -5,14 +5,19 @@ import { validateHeaderName } from 'http';
 import { Constructable, Result, SideFunc, SideFuncOne } from '../common/result.interface';
 import { ToastrService } from 'ngx-toastr';
 import Swal from 'sweetalert2';
+import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 
 export class ApiService {
     
-
+   
     constructor(private http: HttpClient) {}
 
+    get apiUrl(): string {
+      return environment.apiUrl;
+    }
+    
     get<T>(url: string): Observable<Result<T>> {
       return this.http.get<Result<T>>(url).pipe(
         catchError(error => this.handleError<T>(error))

@@ -20,19 +20,19 @@ export class DataAnalyticsService extends ApiService {
   }
 
   public GetEquipments(site: string): Observable<Result<Equipment[]>> {  
-    const url = `${this.sysSettings.piwebapiurl}/${this.sysSettings.equipments}?site=${site}`;
+    const url = `${this.apiUrl}/${this.sysSettings.equipments}?site=${site}`;
     return this.get<Equipment[]>(url);
   }
 
   public GetAvailability(queryParams: EventQuery): Observable<Result<DataSeries>> {    
     const queryString = new URLSearchParams(this.ToRecordString(queryParams)).toString()
-    const url = `${this.sysSettings.piwebapiurl}/${this.sysSettings.analyticsavailability}?${queryString}`;
+    const url = `${this.apiUrl}/${this.sysSettings.analyticsavailability}?${queryString}`;
     return this.get<DataSeries>(url);
   }
 
   public GetPareto(queryParams: EventQuery): Observable<Result<DataSeries[]>> {    
     const queryString = new URLSearchParams(this.ToRecordString(queryParams)).toString()
-    const url = `${this.sysSettings.piwebapiurl}/${this.sysSettings.analyticspareto}?${queryString}`;
+    const url = `${this.apiUrl}/${this.sysSettings.analyticspareto}?${queryString}`;
     return this.get<DataSeries[]>(url);
   }
 }

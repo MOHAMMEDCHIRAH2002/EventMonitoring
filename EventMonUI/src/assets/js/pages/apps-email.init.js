@@ -80,7 +80,7 @@ function loadMailData(datas) {
 // get json
 getJSON("mail-list.init.json", function (err, data) {
     if (err !== null) {
-        console.log("Something went wrong: " + err);
+        //console.log("Something went wrong: " + err);
     } else {
         allmaillist = data;
 
@@ -132,7 +132,7 @@ function emailDetailShow() {
 
 }
 if (document.querySelector("#mail-list .itemCheckbox").checked = true) {
-    console.log('+++ call',);
+    //console.log('+++ call',);
 }
 
 // check all

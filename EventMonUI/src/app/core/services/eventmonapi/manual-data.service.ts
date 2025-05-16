@@ -21,26 +21,26 @@ export class ManualDataService extends ApiService {
 
   public getManualDataShapes(query: string): Observable<Result<ManualDataShape[]>> {    
     const encodedQuery = encodeURIComponent(query);
-    const url = `${this.sysSettings.piwebapiurl}/${this.sysSettings.shapes}?query=${encodedQuery}`;
+    const url = `${this.apiUrl}/${this.sysSettings.shapes}?query=${encodedQuery}`;
     return this.get<ManualDataShape[]>(url);//.pipe(map(res => Object.assign(new ManualDataShape()[], res as ManualDataShape[])));
   }
 
   public getEntries(query: string): Observable<Result<DataEntryValues>> {
     // Encode the query string to ensure it's safe to include in a URL
     const encodedQuery = encodeURIComponent(query);
-    const url = `${this.sysSettings.piwebapiurl}/${this.sysSettings.entries}?query=${encodedQuery}`;
+    const url = `${this.apiUrl}/${this.sysSettings.entries}?query=${encodedQuery}`;
     return this.get<DataEntryValues>(url).pipe(map(this.MapToNew(DataEntryValues)));
   }
 
   public getLastEntries(query: string): Observable<Result<DataSeries[]>> {
     // Encode the query string to ensure it's safe to include in a URL
     const encodedQuery = encodeURIComponent(query);
-    const url = `${this.sysSettings.piwebapiurl}/${this.sysSettings.entries}/last/?query=${encodedQuery}`;
+    const url = `${this.apiUrl}/${this.sysSettings.entries}/last/?query=${encodedQuery}`;
     return this.get<DataSeries[]>(url);
   }
 
   public saveEntries(entries: DataEntryValues): Observable<Result<any>>{
-    const url = `${this.sysSettings.piwebapiurl}/${this.sysSettings.entries}`;
+    const url = `${this.apiUrl}/${this.sysSettings.entries}`;
     return this.post(url, entries);
   }
 }
