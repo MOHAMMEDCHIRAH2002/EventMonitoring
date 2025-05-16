@@ -44,3 +44,4 @@ Thumbs.db
 **/packages/*
 **/.vs/*
 .vs/*
+.vs/**
