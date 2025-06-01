@@ -1,6 +1,6 @@
 export const environment = {
   production: true,
-  apiUrl:'/',
+  apiUrl:`${window.location.origin}/eventmon`,
   defaultauth: 'fakebackend',
   firebaseConfig: {
     apiKey: '',

@@ -69,7 +69,13 @@
           },
           "configurations": {
             "production": {
-              "baseHref": "/ui/",
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.prod.ts"
+                }
+              ],
+              "baseHref": "/eventmon/ui/",
               "budgets": [
                 {
                   "type": "initial",

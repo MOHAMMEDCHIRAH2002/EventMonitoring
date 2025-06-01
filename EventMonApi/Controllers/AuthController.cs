@@ -49,7 +49,7 @@ namespace EventMonApi.Controllers
 
             
 
-            var afIdentities = AFSecurity.GetUserIdentities(PISystem, claimsId);
+            var afIdentities = AFSecurity.GetUserIdentities(PISystem, identity);
             var rolesName = afIdentities.Select(x =>  x.Name).ToArray();
             var hasany = UserIdentities.All.Intersect(rolesName);
             if(hasany.Count() <= 0)
