@@ -162,6 +162,10 @@ namespace EventMonApi.Controllers
                 if (eventDto.Cause == "Autre")
                 {
                     evFrame.Attributes["OtherCause"].SetValue(eventDto.OtherCause, null);
+                    var _count = causeEnumSet.Count;
+                    var _value = $"{eventDto.Type}|{eventDto.OtherCause}";                    
+                    causeEnumSet.Add(_value, _count);   
+                    evFrame.Attributes["Cause"].SetValue(causeEnumSet[_value], null);
                 }
 
                 //evFrame.Attributes["Cause"].SetValue(causeEnumSet[eventDto.Cause], null);
@@ -216,6 +220,27 @@ namespace EventMonApi.Controllers
                 if (eventDto.Cause == "Autre")
                 {
                     evFrame.Attributes["OtherCause"].SetValue(eventDto.OtherCause, null);
+                    var enumValueAdded = false;
+                    while (!enumValueAdded)
+                    {
+                        
+                            var _count = causeEnumSet.Count + 1;
+                            if(causeEnumSet.Contains(_count))
+                            {
+                                continue;
+                            }
+
+                            var _value = $"{eventDto.Type}|{eventDto.OtherCause}";
+                            if(causeEnumSet.Contains(_value)) {
+                                break;
+                            }
+                            causeEnumSet.Add(_value, _count);
+                            causeEnumSet.CheckIn();
+                            evFrame.Attributes["Cause"].SetValue(causeEnumSet[_value], null);
+                            enumValueAdded = true;                                                
+                    
+                    }
+                    
                 }
 
                 //evFrame.Attributes["Cause"].SetValue(causeEnumSet[eventDto.Cause], null);

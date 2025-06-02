@@ -39,7 +39,7 @@ namespace EventMonApi.Controllers
             {
                 AFDB = PISystem.Databases[AppConfigHelper.AFDatabase];
                 AFDB.Refresh();
-                afData = new Services.DataAnalytics();
+                afData = new Services.DataAnalytics(PISystem, AFDB);
             }
             catch (Exception e)
             {

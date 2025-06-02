@@ -1,5 +1,6 @@
 ﻿using EventMonApi.Models;
 using EventMonApi.Models.DataAnalytics;
+using EventMonApi.Tools;
 using EventMonApi.Tools.ErrorHandling;
 using OSIsoft.AF;
 using OSIsoft.AF.Data;
@@ -12,6 +13,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Web;
+using System.Xml.Linq;
 
 namespace EventMonApi.Services
 {
@@ -20,14 +22,30 @@ namespace EventMonApi.Services
         private PISystem PISystem;
         private AFDatabase AFDB;
 
-        public DataAnalytics() {
-
+        public DataAnalytics() {            
             if (PISystem == null)
-                PISystem = new PISystems().DefaultPISystem;
+                PISystem = new PISystems()[AppConfigHelper.PISystem];
             try
             {
-                AFDB = PISystem.Databases["ArretsCimat"];
-                AFDB.Refresh();                
+                AFDB = PISystem.Databases[AppConfigHelper.AFDatabase];
+                AFDB.Refresh();
+            }
+            catch (Exception e)
+            {
+
+                throw e;
+            }
+        }
+
+        public DataAnalytics(PISystem pISystem, AFDatabase afdb)
+        {
+
+            if (PISystem == null)
+                PISystem = pISystem;
+            try
+            {
+                AFDB = afdb;
+                AFDB.Refresh();
             }
             catch (Exception e)
             {

@@ -13,6 +13,7 @@ using System.Text;
 using System.Web.Http;
 using System.DirectoryServices.AccountManagement;
 using System.DirectoryServices;
+using OSIsoft.AF.PI;
 
 namespace EventMonApi.Controllers
 {
@@ -31,10 +32,16 @@ namespace EventMonApi.Controllers
                 PISystem = new PISystems().DefaultPISystem;
         }
     
+
+        
+
         [HttpGet]
         [Route("token")]
         public IHttpActionResult GetToken()
         {
+            var fakeresult = GetFakeUserDetails();
+            return Ok(fakeresult);
+
             var identity = User.Identity as WindowsIdentity;
             if (identity == null || !identity.IsAuthenticated)
             {
@@ -76,7 +83,7 @@ namespace EventMonApi.Controllers
                 signingCredentials: creds
             );
             var token_ = new JwtSecurityTokenHandler().WriteToken(token);
-            var result = GetUserDeailts(identity);
+            var result = GetUserDetails(identity);
             if(result != null)
             {
                 result.Token = token_;
@@ -84,7 +91,7 @@ namespace EventMonApi.Controllers
             return Ok(result); 
         }
    
-        private User GetUserDeailts(WindowsIdentity identity)
+        private User GetUserDetails(WindowsIdentity identity)
         {
             if (identity != null)
             {
@@ -126,6 +133,47 @@ namespace EventMonApi.Controllers
             }
             return null;
         }
+
+
+        private string getFakeToken()
+        {
+            var claims = new[]
+            {
+                new Claim(ClaimTypes.Name, "Username"),
+            };
+
+            var roles = (new string[] { "SuperUser" }).Select(x => new Claim(ClaimTypes.Role, x)).ToArray();
+            claims = claims.Concat(roles).ToArray();
+
+            var creds = new SigningCredentials(_key, SecurityAlgorithms.HmacSha256);
+            var token = new JwtSecurityToken(
+                issuer: "EventMonApi",
+                audience: "EventMonClient",
+                claims: claims,
+                expires: DateTime.UtcNow.AddHours(1),
+                signingCredentials: creds
+            );
+            var token_ = new JwtSecurityTokenHandler().WriteToken(token);
+            return token_;
+        }
+
+        private User GetFakeUserDetails()
+        {
+         
+            User result = new User();
+                   
+            // Now you can access various AD properties
+            string displayName = "FakeDisplayname";
+            result.Email = "fake@gamil.com";
+            result.FirstName = "fake";
+            result.LastName = "fakesurename";
+            result.Username = "identity";
+            result.Token = getFakeToken();
+                       
+            return result;
+     
+        }
+
     }
 
 }
