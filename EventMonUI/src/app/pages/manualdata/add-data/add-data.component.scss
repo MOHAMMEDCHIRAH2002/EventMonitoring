@@ -1,0 +1,68 @@
+/* Validation styling for input fields */
+.validation-pending {
+  border-color: #fb923c !important; /* orange-400 */
+  background-color: #fff7ed !important; /* orange-50 */
+  transition: all 0.3s ease;
+}
+
+.validation-success {
+  border-color: #4ade80 !important; /* green-400 */
+  background-color: #f0fdf4 !important; /* green-50 */
+  transition: all 0.3s ease;
+}
+
+/* Dark mode support */
+.dark .validation-pending {
+  background-color: rgba(194, 65, 12, 0.2) !important; /* orange-900/20 */
+}
+
+.dark .validation-success {
+  background-color: rgba(20, 83, 45, 0.2) !important; /* green-900/20 */
+}
+
+/* Focus states for better UX */
+.validation-pending:focus {
+  border-color: #ea580c !important; /* orange-600 */
+  box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.1) !important;
+}
+
+.validation-success:focus {
+  border-color: #16a34a !important; /* green-600 */
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.1) !important;
+}
+
+/* Animation for state changes */
+.form-input, ng-select {
+  transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Label styling for required fields */
+.required-field::after {
+  content: ' *';
+  color: #ef4444; /* red-500 */
+  font-weight: bold;
+}
+
+/* Validation message styling */
+.validation-message {
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  transition: opacity 0.3s ease;
+}
+
+.validation-message.error {
+  color: #ef4444; /* red-500 */
+}
+
+.validation-message.success {
+  color: #22c55e; /* green-500 */
+}
+
+/* Hover effects */
+.validation-pending:hover {
+  border-color: #f97316 !important; /* orange-500 */
+}
+
+.validation-success:hover {
+  border-color: #22c55e !important; /* green-500 */
+}

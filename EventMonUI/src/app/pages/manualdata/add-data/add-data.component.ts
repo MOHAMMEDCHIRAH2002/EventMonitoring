@@ -15,7 +15,7 @@ import { DataSeries } from '../../../store/Dashboard/dashboard.model';
 @Component({
   selector: 'app-add-data',
   standalone: true,
-  imports: [PageTitleComponent, FormsModule, NgSelectModule, FlatpickrModule, LucideAngularModule, ListDataComponent],
+  imports: [CommonModule, PageTitleComponent, FormsModule, NgSelectModule, FlatpickrModule, LucideAngularModule, ListDataComponent],
   templateUrl: './add-data.component.html',
   styleUrl: './add-data.component.scss'
 })
@@ -26,7 +26,8 @@ export class AddDataComponent {
   dataShapes: ManualDataShape[] = [];
   selectedShape: ManualDataShape = new ManualDataShape();
   LastValues: DataSeries[] =  [];
-
+  hasDaily: boolean =  false;
+  hasMonthly: boolean =  false;
   constructor(private apiService: ManualDataService, private apiResolver: ResponseResolver) { }
   ngOnInit(): void {
     this.getManualDataShapes();
@@ -55,7 +56,7 @@ export class AddDataComponent {
 
   async saveMonthlyEntries() {
  
-    const query$ = this.apiService.saveEntries(this.dataEntries);
+    const query$ = this.apiService.saveEntries(this.dataEntriesMonthly);
     const data = await this.apiResolver.Process(query$);  
     
     let query = `Element:{Name:'${this.selectedShape.name}'}`;
@@ -68,20 +69,37 @@ export class AddDataComponent {
     // this.selectedShape.equipment = this.selectedEquipment?.name;
     // this.newStopEvent.template = `$Arret ${this.selectedEquipment?.type}`;
 
-    let query = `Element:{Name:'${this.selectedShape.name}'}`;
-    const entriesQuery$ = this.apiService.getEntries(query);
+    let query = `Element:{Name:'${this.selectedShape.name}'} Category:'Données Journallières'`;
+    //const entriesQuery$ = this.apiService.getEntries(query);
     const query$ = this.apiService.getEntries(query);
     this.dataEntries = await this.apiResolver.Process(query$);
+    this.hasDaily = this.dataEntries.values.length > 0;
     
+    // Initialize enumeration values to 'None' if empty
+    if (this.dataEntries.values) {
+      this.dataEntries.values.forEach(item => {
+        if (item.type === 'AFEnumerationValue' && (!item.value || item.value === '')) {
+          item.value = 'None';
+          item.isSet = false;
+        }
+      });
+    }
     
-    let queryMonthly = `Element:{Name:'${this.selectedShape.name}'}`;
-    const entriesQueryMonthly$ = this.apiService.getEntries(query);
-    const queryMonthly$ = this.apiService.getEntries(query);
-    this.dataEntriesMonthly = await this.apiResolver.Process(query$);
+    let queryMonthly = `Element:{Name:'${this.selectedShape.name}'} Category:'Données Mensuelles'`;
+    //const entriesQueryMonthly$ = this.apiService.getEntries(query);
+    const queryMonthly$ = this.apiService.getEntries(queryMonthly);
+    this.dataEntriesMonthly = await this.apiResolver.Process(queryMonthly$);
+    this.hasMonthly = this.dataEntriesMonthly.values.length > 0;
 
-
-
-
+    // Initialize monthly enumeration values to 'None' if empty
+    if (this.dataEntriesMonthly.values) {
+      this.dataEntriesMonthly.values.forEach(item => {
+        if (item.type === 'AFEnumerationValue' && (!item.value || item.value === '')) {
+          item.value = 'None';
+          item.isSet = false;
+        }
+      });
+    }
 
     this.LastValues = [];
     const query2$ = this.apiService.getLastEntries(query);
@@ -95,12 +113,28 @@ export class AddDataComponent {
   async onValueChange(newValue: any, item: any) {
     console.log(newValue);
     console.log(item);
-    //this.itemValue.isSet = true;
-    item.isSet = true;
     
-    // Optional: Add additional logic based on the new value
-    if (newValue === null || newValue === undefined || newValue === '') {
-        item.isSet = false; // Reset if value becomes empty
+    // Set the value
+    item.value = newValue;
+    
+    // Handle validation for both enumeration and text inputs
+    if (item.type === 'AFEnumerationValue') {
+      // For enumeration values, check if 'None' is selected or if value is empty
+      if (newValue === null || newValue === undefined || newValue === '' || newValue === 'None') {
+        item.isSet = false;
+        if (!newValue || newValue === '') {
+          item.value = 'None'; // Default to 'None' if empty
+        }
+      } else {
+        item.isSet = true;
+      }
+    } else {
+      // For text inputs
+      if (newValue === null || newValue === undefined || newValue === '') {
+        item.isSet = false;
+      } else {
+        item.isSet = true;
+      }
     }
   }
 }
