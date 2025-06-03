@@ -2,6 +2,7 @@
 using EventMonApi.Models;
 using EventMonApi.Models.DataAnalytics;
 using EventMonApi.Models.LabData;
+using EventMonApi.Tools;
 using EventMonApi.Tools.ErrorHandling;
 using OSIsoft.AF;
 using OSIsoft.AF.Asset;
@@ -81,13 +82,19 @@ namespace EventMonApi.Services
                 Id = attr.UniqueID,
                 TimeStamp = "*",
                 Uom = attr.DisplayUOM?.Abbreviation,
-                Type = attr.Type.Name
+                Type = attr.Type.Name,                
+                EnumKey = AFEnumTypeTools.GetEnumKey(attr),
+                Value = null 
             });
+
+            var enumSets = attrs.Where(attribute => AFEnumTypeTools.IsEnumAttribute(attribute))
+                                 .ToDictionary(attr => AFEnumTypeTools.GetEnumKey(attr), attr => AFEnumTypeTools.GetEnumDetails(attr));
 
             var shape = new EntryDataValues
             {
                 Query = query,
-                Values = valueContainers
+                Values = valueContainers,
+                EnumSets = enumSets
             };
             return shape;
 

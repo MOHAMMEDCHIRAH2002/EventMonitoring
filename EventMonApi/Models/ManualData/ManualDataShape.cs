@@ -13,5 +13,6 @@ namespace EventMonApi.Models
 
         [AFSearch.ObjectField("Template")]
         public string Type { get; set; }
+
     }
 }

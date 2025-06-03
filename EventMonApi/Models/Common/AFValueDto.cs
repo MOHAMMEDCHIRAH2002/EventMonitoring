@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Permissions;
 using System.Web;
 
 namespace EventMonApi.Models
@@ -15,5 +16,9 @@ namespace EventMonApi.Models
         public string Id { get; set; }
 
         public string Uom { get; set; }
+
+        public string EnumKey { get; set; }
+
+        public bool IsSet { get; set; } = false;
     }
 }

@@ -13,7 +13,7 @@ namespace EventMonApi.Models
         public string TimeStamp { get; set; }
 
         public string Query { get; set; }
-
+        public IDictionary<string, IEnumerable<EnumDetails>> EnumSets { get; set; }
         public IEnumerable<AFValueDto> Values { get; set; }
     }
 }

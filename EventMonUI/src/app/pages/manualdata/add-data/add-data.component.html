@@ -49,17 +49,32 @@
         <form action="javascript:void(0);">
             <div class="grid grid-cols-subgrid gap-5 md:grid-cols-2 xl:grid-cols-12">
 
-                @for (item of dataEntries.values; track item.id) {
+                @for (itemValue of dataEntries.values; track itemValue.id) {
                 <div class="xl:col-span-4">
                     <div class="md:flex md:items-center mb-6">
                         <div class="md:w-3/5">
-                            <label for="inputValue" class="inline-block mb-2 text-base font-medium">{{item.attribute}}
-                                {{item.formattedUom}}</label>
+                            <label for="inputValue" class="inline-block mb-2 text-base font-medium">{{itemValue.attribute}}
+                                {{itemValue.formattedUom}}</label>
                         </div>
                         <div class="md:w-2/5">
-                            <input type="text" id="{{item.id}}" name="{{item.id}}" [(ngModel)]="item.value"
+                            @if(itemValue.type === 'AFEnumerationValue'){
+                                <ng-select [items]="dataEntries.enumSets[itemValue.enumKey]" 
+                                bindLabel="name"
+                                bindValue="name"
+                                (ngModelChange)="onValueChange($event, itemValue)"
+                                [(ngModel)]="itemValue.value" 
+                                 id="{{itemValue.id}}" name="{{itemValue.id}}">
+                                    <ng-template ng-optgroup-tmp let-item="item">
+                                        {{item.name || 'Unnamed group'}}
+                                    </ng-template>
+                                </ng-select>
+                            } 
+                            @else {
+                                <input type="text" id="{{itemValue.id}}" name="{{itemValue.id}}" [(ngModel)]="itemValue.value"
                                 class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200"
-                                placeholder="Enter your value">
+                                placeholder="Enter your value"  (ngModelChange)="onValueChange($event, itemValue)">
+                            }
+                            
                         </div>
                     </div>
                 </div><!--end col-->
