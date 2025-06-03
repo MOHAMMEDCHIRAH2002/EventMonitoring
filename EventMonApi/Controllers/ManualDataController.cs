@@ -71,10 +71,18 @@ namespace EventMonApi.Controllers
         {            
             try
             {
+                if (query.Contains("Mensuelles"))
+                {
+                    var res = afData.GetDataEntryShapeWithValues(query, AFDB);
+                    return Ok(ServiceResult<EntryDataValues>.Success(res));
 
-                var res = afData.GetDataEntryShape(query, AFDB);
+                }
+                else
+                {
+                    var res = afData.GetDataEntryShape(query, AFDB);
+                    return Ok(ServiceResult<EntryDataValues>.Success(res));
+                }
 
-                return Ok(ServiceResult<EntryDataValues>.Success(res));
             }
             catch (Exception ex)
             {

@@ -16,6 +16,7 @@ namespace EventMonApi.Services
     {
         IEnumerable<AFAttribute> FindAFAttributes(string query, AFDatabase afDb);
         IDictionary<string, AFAttribute> GetAFAttributesMap(string query, AFDatabase afDb);
+        EntryDataValues GetDataEntryShapeWithValues(string query, AFDatabase afDb);
         EntryDataValues GetDataEntryShape(string query, AFDatabase afDb);
         IEnumerable<SimpleDataSet> GetLastDataEntries(string query, AFDatabase afDb);
         bool StoreValues(IList<AFValue> _afvalues);

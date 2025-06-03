@@ -77,7 +77,7 @@ namespace EventMonApi.Services
         public EntryDataValues GetDataEntryShape(string query, AFDatabase afDb)
         {
             var attrs = FindAFAttributes(query, afDb);
-            var values = new AFAttributeList(attrs).GetValue().ToDictionary(x => x.Attribute.Name.ToLower(), y => y.Value);
+            //var values = new AFAttributeList(attrs).GetValue().ToDictionary(x => x.Attribute.Name.ToLower(), y => y.Value);
 
             var valueContainers = attrs.Select(attr => new AFValueDto { 
                 Attribute = attr.Name,
@@ -85,8 +85,37 @@ namespace EventMonApi.Services
                 TimeStamp = "*",
                 Uom = attr.DisplayUOM?.Abbreviation,
                 Type = attr.Type.Name,                
+                EnumKey = AFEnumTypeTools.GetEnumKey(attr)
+            });
+
+            var enumSets = attrs.Where(attribute => AFEnumTypeTools.IsEnumAttribute(attribute))
+                                 .ToDictionary(attr => AFEnumTypeTools.GetEnumKey(attr), attr => AFEnumTypeTools.GetEnumDetails(attr));
+
+            var shape = new EntryDataValues
+            {
+                Query = query,
+                Values = valueContainers,
+                EnumSets = enumSets
+            };
+            return shape;
+
+        }
+
+
+        public EntryDataValues GetDataEntryShapeWithValues(string query, AFDatabase afDb)
+        {
+            var attrs = FindAFAttributes(query, afDb);
+            var values = new AFAttributeList(attrs).GetValue().ToDictionary(x => x.Attribute.Name.ToLower(), y => y.Value);
+
+            var valueContainers = attrs.Select(attr => new AFValueDto
+            {
+                Attribute = attr.Name,
+                Id = attr.UniqueID,
+                TimeStamp = "*",
+                Uom = attr.DisplayUOM?.Abbreviation,
+                Type = attr.Type.Name,
                 EnumKey = AFEnumTypeTools.GetEnumKey(attr),
-                Value = values.ContainsKey(attr.Name.ToLower()) ? values[attr.Name.ToLower()] : null,
+                Value = values.ContainsKey(attr.Name.ToLower()) ? values[attr.Name.ToLower()].ToString() : null,
                 IsSet = values.ContainsKey(attr.Name.ToLower()) && values[attr.Name.ToLower()] != null
             });
 
@@ -113,7 +142,7 @@ namespace EventMonApi.Services
                 Name = a.FirstOrDefault().Attribute.Name,
                 Description = a.FirstOrDefault().Attribute.Description,
                 Uom = a.FirstOrDefault().Attribute.DisplayUOM?.Abbreviation,
-                Values = a.Select(v => new KeyValuePair<string, object>(v.Timestamp.ToString(), v.Value)).ToList()
+                Values = a.Select(v => new KeyValuePair<string, object>(v.Timestamp.ToString(), v.Value.ToString())).ToList()
 
             });
 
