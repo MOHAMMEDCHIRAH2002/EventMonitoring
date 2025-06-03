@@ -107,10 +107,16 @@ namespace EventMonApi.Controllers
             try
             {
                 var attributes = afData.GetAFAttributesMap(entries.Query, AFDB);
-                var afvalues = afData.CreateAFValues(attributes, entries.Values, new AFTime(entries.TimeStamp));
-                var storingResult = afData.StoreValues(afvalues);
+                var filteredvalues = entries.Values.Where(x => x.IsSet);
+                if (filteredvalues.Any())
+                {
+                    var afvalues = afData.CreateAFValues(attributes, filteredvalues, new AFTime(entries.TimeStamp));
+                    var storingResult = afData.StoreValues(afvalues);
 
-                return Ok(ServiceResult<bool>.Success(storingResult));
+                    return Ok(ServiceResult<bool>.Success(storingResult));
+                }
+
+                return Ok(ServiceResult<bool>.Success(true));
             }
             catch (Exception ex)
             {

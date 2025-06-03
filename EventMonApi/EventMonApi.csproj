@@ -275,6 +275,7 @@
     <Compile Include="Services\IAFData.cs" />
     <Compile Include="Services\IAFSecurity.cs" />
     <Compile Include="Services\IDataAnalytics.cs" />
+    <Compile Include="Tools\AFEnumTypeTools.cs" />
     <Compile Include="Tools\BizopsAuthorizeAttribute.cs" />
     <Compile Include="Tools\AppConfigHelper.cs" />
     <Compile Include="Tools\ErrorHandling\ServiceResult.cs" />
