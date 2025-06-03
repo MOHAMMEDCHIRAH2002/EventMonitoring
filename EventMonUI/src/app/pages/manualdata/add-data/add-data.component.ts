@@ -104,17 +104,14 @@ export class AddDataComponent {
     this.LastValues = [];
     const query2$ = this.apiService.getLastEntries(query);
     this.LastValues = await this.apiResolver.Process(query2$);  
-    //console.log(this.LastValues);
+    
     
     
   }
 
 
   async onValueChange(newValue: any, item: any) {
-    console.log(newValue);
-    console.log(item);
-    
-    // Set the value
+   
     item.value = newValue;
     
     // Handle validation for both enumeration and text inputs

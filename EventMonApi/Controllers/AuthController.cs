@@ -39,8 +39,12 @@ namespace EventMonApi.Controllers
         [Route("token")]
         public IHttpActionResult GetToken()
         {
-            var fakeresult = GetFakeUserDetails();
-            return Ok(fakeresult);
+            if(Environment.UserInteractive)
+            {
+                var fakeresult = GetFakeUserDetails();
+                return Ok(fakeresult);
+            }
+     
 
             var identity = User.Identity as WindowsIdentity;
             if (identity == null || !identity.IsAuthenticated)

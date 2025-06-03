@@ -77,6 +77,8 @@ namespace EventMonApi.Services
         public EntryDataValues GetDataEntryShape(string query, AFDatabase afDb)
         {
             var attrs = FindAFAttributes(query, afDb);
+            var values = new AFAttributeList(attrs).GetValue().ToDictionary(x => x.Attribute.Name.ToLower(), y => y.Value);
+
             var valueContainers = attrs.Select(attr => new AFValueDto { 
                 Attribute = attr.Name,
                 Id = attr.UniqueID,
@@ -84,7 +86,8 @@ namespace EventMonApi.Services
                 Uom = attr.DisplayUOM?.Abbreviation,
                 Type = attr.Type.Name,                
                 EnumKey = AFEnumTypeTools.GetEnumKey(attr),
-                Value = null 
+                Value = values.ContainsKey(attr.Name.ToLower()) ? values[attr.Name.ToLower()] : null,
+                IsSet = values.ContainsKey(attr.Name.ToLower()) && values[attr.Name.ToLower()] != null
             });
 
             var enumSets = attrs.Where(attribute => AFEnumTypeTools.IsEnumAttribute(attribute))
