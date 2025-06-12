@@ -1,17 +1,20 @@
 import { Component, Input } from '@angular/core';
 import { DataSeries, TableRow } from '../../../store/Dashboard/dashboard.model';
 import { ColumnMode, NgxDatatableModule } from '@siemens/ngx-datatable';
+import { CommonModule } from '@angular/common';
 import { LucideAngularModule } from 'lucide-angular';
 
 @Component({
   selector: 'app-list-data',
   standalone: true,
-  imports: [NgxDatatableModule, LucideAngularModule],
+  imports: [NgxDatatableModule, LucideAngularModule, CommonModule],
   templateUrl: './list-data.component.html',
   styleUrl: './list-data.component.scss'
 })
 export class ListDataComponent {
 
+
+  
   @Input() LastValues: DataSeries[];
   
   tableRows: TableRow[] = [];

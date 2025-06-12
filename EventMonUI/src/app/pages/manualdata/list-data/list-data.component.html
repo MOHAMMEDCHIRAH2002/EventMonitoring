@@ -1,8 +1,21 @@
-<ngx-datatable [rows]="tableRows" class="material w-full whitespace-nowrap" [loadingIndicator]="loading"
-    [columnMode]="columnMode" [limit]="10" [sorts]="[{ prop: 'name', dir: 'asc' }]" [headerHeight]="42"
-    [footerHeight]="50" [rowHeight]="'auto'" [columns]="columns">
-    <ngx-datatable-column *ngFor="let column of columns; let i = index;" name="{{column.name}}" prop="{{column.prop}}"
-        headerClass="text-left bg-slate-100 text-slate-500 dark:bg-zink-600 dark:text-zink-200 px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500"
-        cellClass="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500">
-    </ngx-datatable-column>
+<ngx-datatable
+  [rows]="tableRows"
+  class="material w-full whitespace-nowrap"
+  [loadingIndicator]="loading"
+  [columnMode]="columnMode"
+  [limit]="10"
+  [sorts]="[{ prop: 'name', dir: 'asc' }]"
+  [headerHeight]="42"
+  [footerHeight]="50"
+  [rowHeight]="'auto'"
+  [columns]="columns"
+>
+  <ngx-datatable-column
+    *ngFor="let column of columns; let i = index;"
+    [name]="column.name"
+    [prop]="column.prop"
+    [headerClass]="'text-left text-bold text-lg bg-slate-100 text-slate-600 dark:bg-zink-600 dark:text-zink-200 px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500'"
+    [cellClass]="column.prop === 'name' ? 'text-bold text-lg px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500' : 'px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500'"
+  >
+  </ngx-datatable-column>
 </ngx-datatable>
