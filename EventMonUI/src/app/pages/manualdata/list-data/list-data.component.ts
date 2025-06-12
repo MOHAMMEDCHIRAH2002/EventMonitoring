@@ -7,14 +7,12 @@ import { LucideAngularModule } from 'lucide-angular';
 @Component({
   selector: 'app-list-data',
   standalone: true,
-  imports: [NgxDatatableModule, LucideAngularModule, CommonModule],
+  imports: [CommonModule,NgxDatatableModule, LucideAngularModule],
   templateUrl: './list-data.component.html',
   styleUrl: './list-data.component.scss'
 })
 export class ListDataComponent {
 
-
-  
   @Input() LastValues: DataSeries[];
   
   tableRows: TableRow[] = [];
@@ -24,6 +22,8 @@ export class ListDataComponent {
 
   ngOnInit() {
     this.loading = true;
+    
+   console.log(this.formatValue(11.9999239))
     //this.tableRows = [];
     // Initialize columns with metadata columns
     this.columns = [
@@ -64,4 +64,19 @@ export class ListDataComponent {
 
     this.loading = false;
   }
+
+  formatValue(value: any): string {
+    
+    const strVal = value?.toString();
+  
+    
+    if (!isNaN(value) && strVal.includes('.')) {
+      const [entier, decimal] = strVal.split('.');
+      return decimal.length > 2 ? `${entier}.${decimal.slice(0, 2)}` : strVal;
+    }
+  
+    
+    return strVal;
+  }
+  
 }
