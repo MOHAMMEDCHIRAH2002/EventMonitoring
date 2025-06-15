@@ -336,5 +336,29 @@ namespace EventMonApi.Services
 
             return tbl;
         }
+
+        public string GetAFHourValue(string attributeName, AFDatabase afDb)
+        {
+            try
+            {
+                var parentElement = afDb.Elements["Données manuelles"];
+                var attr = parentElement?.Attributes[attributeName];
+
+                var val = attr?.GetValue();
+                if (val != null && val.Value is DateTime dt)
+                {
+                    DateTime localTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(dt, DateTimeKind.Utc), TimeZoneInfo.Local);
+
+                    return localTime.ToString("HH:mm:ss");
+                }
+                
+            }
+            catch (Exception e)
+            {
+               throw e
+            }
+
+            return "00:00:00";
+        }
     }
 }
