@@ -26,6 +26,7 @@ namespace EventMonApi.Services
 
         IEnumerable<ManualDataShape> GetManualDataShapes(string query, AFDatabase afDb);
 
+        String GetAFHourValue(string attributeName, AFDatabase afDb);
 
         ////LabData
         IEnumerable<T> GetLabDataElements<T>(string query, AFDatabase afDb) where T: class;

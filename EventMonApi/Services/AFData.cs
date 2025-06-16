@@ -355,7 +355,7 @@ namespace EventMonApi.Services
             }
             catch (Exception e)
             {
-               throw e
+                throw e;
             }
 
             return "00:00:00";
