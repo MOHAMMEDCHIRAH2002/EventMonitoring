@@ -34,7 +34,8 @@
                     </div> -->
                 <div class="ltr:lg:text-right rtl:lg:float-left">
 
-                    <button type="button"
+                    <button type="button" [disabled]="!selectedShape || !selectedShape.name"
+                    (click)="onDataShapeChange(selectedShape)"
                         class="mr-1 items-center justify-center size-[37.5px] p-0 text-white btn bg-green-500 border-green-500 hover:text-white hover:bg-green-600 hover:border-green-600 focus:text-white focus:bg-green-600 focus:border-green-600 focus:ring focus:ring-green-100 active:text-white active:bg-green-600 active:border-green-600 active:ring active:ring-green-100 dark:ring-green-400/20"><i
                             class="ri-search-line"></i></button>
 
@@ -135,7 +136,8 @@
                             <ng-select [items]="dataEntriesMonthly.enumSets[itemValue.enumKey]" bindLabel="name"
                                 bindValue="name" (ngModelChange)="onValueChange($event, itemValue)"
                                 [(ngModel)]="itemValue.value" id="monthly_{{itemValue.id}}"
-                                name="monthly_{{itemValue.id}}" required #enumInput="ngModel" class="form-input border-2 rounded-md" [ngClass]="{
+                                name="monthly_{{itemValue.id}}" required #enumInput="ngModel"
+                                class="form-input border-2 rounded-md" [ngClass]="{
                                    'border-orange-400 bg-orange-50 dark:bg-orange-900/20': !itemValue.isSet,
                                    'border-green-400 bg-green-50 dark:bg-green-900/20': itemValue.isSet
                                  }" placeholder="Select a value">
@@ -149,14 +151,14 @@
                             }
                             @else {
                             <input type="text" id="monthly_{{itemValue.id}}" name="monthly_{{itemValue.id}}" required
-                               #textInput="ngModel" [(ngModel)]="itemValue.value" [ngClass]="{
+                                #textInput="ngModel" [(ngModel)]="itemValue.value" [ngClass]="{
                                   'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200': true,
                                   'border-orange-400 bg-orange-50 dark:bg-orange-900/20': !itemValue.isSet,
                                   'border-green-400 bg-green-50 dark:bg-green-900/20': itemValue.isSet
                                 }" placeholder="Enter your value" (ngModelChange)="onValueChange($event, itemValue)">
-                                <div *ngIf="textInput.invalid && textInput.touched" class="text-red-600">
-                                    Ce champ est requis .
-                                </div>
+                            <div *ngIf="textInput.invalid && textInput.touched" class="text-red-600">
+                                Ce champ est requis .
+                            </div>
                             }
 
                         </div>
