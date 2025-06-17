@@ -107,7 +107,18 @@ export class ResponseResolver {
         return response.value as T;
       }
       else {
-        onError(response.error);
+        const errorMsg = response.error || 'Une erreur est survenue.';
+
+      
+      this.toastService.error(errorMsg, 'Erreur', {
+        timeOut: 5000,
+        positionClass: 'toast-top-right',
+        closeButton: true
+      });
+
+      if (onError) {
+        onError(errorMsg);
+      }
       }
       return null
     }

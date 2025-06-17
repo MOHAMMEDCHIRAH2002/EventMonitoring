@@ -59,7 +59,7 @@ export class AddDataComponent {
     const query$ = this.apiService.saveEntries(this.dataEntriesMonthly);
     const data = await this.apiResolver.Process(query$);  
     
-    let query = `Element:{Name:'${this.selectedShape.name} '} Category:'Données Journallières'`;
+    let query = `Element:{Name:'${this.selectedShape.name}'} Category:'Données Journallières'`;
     this.LastValues = [];
     const query2$ = this.apiService.getLastEntries(query);
     this.LastValues = await this.apiResolver.Process(query2$);  

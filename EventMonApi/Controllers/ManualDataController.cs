@@ -129,6 +129,19 @@ namespace EventMonApi.Controllers
                         hour = afData.GetAFHourValue("Heure-Saisie-Mois", AFDB);
                     }
                     string fullDateTime = $"{entries.TimeStamp} {hour}";
+
+                    //  Validation date
+                    DateTime parsedDate;
+                    if (!DateTime.TryParse(fullDateTime, out parsedDate))
+                    {
+                        return Content(HttpStatusCode.BadRequest, ServiceResult<string>.Failure("Format de date invalide."));
+                    }
+
+                    if (parsedDate > DateTime.Now)
+                    {
+                        return Content(HttpStatusCode.BadRequest, ServiceResult<string>.Failure("La date de saisie ne peut pas être dans le futur."));
+                    }
+
                     var afvalues = afData.CreateAFValues(attributes, filteredvalues, new AFTime(fullDateTime));
                     var storingResult = afData.StoreValues(afvalues);
 
