@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject,ElementRef,ViewChild } from '@angular/core';
 import { PageTitleComponent } from '../../../shared/page-title/page-title.component';
 import { Options } from 'flatpickr/dist/types/options';
 
@@ -19,6 +19,8 @@ import { DataBusService } from '../../../core/services/data-bus.service';
 import { ModalService } from '../../../Component/modals/modal.service';
 import { EventsService } from '../../../core/services/eventmonapi/events.service';
 //import { ExcelExportService } from '@slickgrid-universal/excel-export';
+
+import flatpickr from 'flatpickr';
 
 @Component({
   selector: 'app-list-events',
@@ -140,6 +142,9 @@ export class ListEventsComponent implements OnInit{
     this.stopEvents = this.allStopEvents.slice(this.startIndex, this.endIndex);
   }
 
+  @ViewChild('startInput', { static: true }) startInput!: ElementRef<HTMLInputElement>;
+  @ViewChild('endInput', { static: true }) endInput!: ElementRef<HTMLInputElement>;
+
   columns = [
     // { name: '#', prop: 'id' },
     { name: 'Date de début', prop: 'startTime' },
@@ -153,20 +158,70 @@ export class ListEventsComponent implements OnInit{
     { name: 'Action', prop: 'actions' }
   ]
 
-  flatpickrOptions: Options = {
-    enableTime: true,
-    dateFormat: 'Y-m-d H:i',
-    // Enable year selection
-    allowInput: true,
-    // Allow year navigation through arrows
-    nextArrow: '›',
-    prevArrow: '‹',
-    // Show the month/year dropdown selectors
-    showMonths: 1,
-    // Allow the user to select multiple years by adding more numbers
-    minDate: null,
-    maxDate: null,
-    // Enable month and year dropdowns
-    monthSelectorType: 'dropdown'
-  };
+  // flatpickrOptions: Options = {
+  //   enableTime: true,
+  //   dateFormat: 'Y-m-d H:i',
+  //   // Enable year selection
+  //   allowInput: true,
+  //   // Allow year navigation through arrows
+  //   nextArrow: '›',
+  //   prevArrow: '‹',
+  //   // Show the month/year dropdown selectors
+  //   showMonths: 1,
+  //   // Allow the user to select multiple years by adding more numbers
+  //   minDate: null,
+  //   maxDate: null,
+  //   // Enable month and year dropdowns
+  //   monthSelectorType: 'dropdown'
+  // };
+
+  openCalendar(field: 'startTime' | 'endTime') {
+    const inputRef = field === 'startTime' ? this.startInput : this.endInput;
+    const previousValue = this.query[field];
+  
+    const fpInstance = flatpickr(inputRef.nativeElement, {
+      enableTime: true,
+      dateFormat: 'Y-m-d H:i',
+      allowInput: true,
+      defaultDate: previousValue.match(/^\*|-/) ? null : previousValue,
+  
+      onClose: (selectedDates, dateStr, instance) => {
+        if (selectedDates.length) {
+          const date = selectedDates[0];
+          const year = date.getFullYear();
+          const month = String(date.getMonth() + 1).padStart(2, '0');
+          const day = String(date.getDate()).padStart(2, '0');
+          const hour = String(date.getHours()).padStart(2, '0');
+          const minutes = String(date.getMinutes()).padStart(2, '0');
+          const formatted = `${year}-${month}-${day} ${hour}:${minutes}`;
+  
+          this.query[field] = formatted;
+        } else {
+          this.query[field] = previousValue;
+          inputRef.nativeElement.value = previousValue;
+        }
+  
+        instance.destroy();
+      }
+    });
+  
+    fpInstance.open();
+  }
+
+  onInputChange(event: any, field: 'startTime' | 'endTime') {
+    const value = event.target.value;
+    this.query[field] = value;
+  }
+  
+  onBlurStartInput() {
+    if (!this.query.startTime || this.query.startTime.trim() === '') {
+      this.query.startTime = '*-2y';
+    }
+  }
+  
+  onBlurEndInput() {
+    if (!this.query.endTime || this.query.endTime.trim() === '') {
+      this.query.endTime = '*';
+    }
+  }
 }

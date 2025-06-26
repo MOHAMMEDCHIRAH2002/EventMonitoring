@@ -36,7 +36,7 @@ export class AddDataComponent {
 
   async getManualDataShapes() {
     const query$ = this.apiService.getManualDataShapes("Category:'DataEntry'");
-    const data = await this.apiResolver.Process(query$,false);
+    const data = await this.apiResolver.Process(query$);
     this.dataShapes = data;
 
   }
@@ -45,24 +45,24 @@ export class AddDataComponent {
   async saveEntries() {
 
     const query$ = this.apiService.saveEntries(this.dataEntries);
-    const data = await this.apiResolver.Process(query$,true);
+    const data = await this.apiResolver.Process(query$);
 
     let query = `Element:{Name:'${this.selectedShape.name}'} Category:'Données Journallières'`;
     this.LastValues = [];
     const query2$ = this.apiService.getLastEntries(query);
-    this.LastValues = await this.apiResolver.Process(query2$,false);
+    this.LastValues = await this.apiResolver.Process(query2$);
   }
 
 
   async saveMonthlyEntries() {
 
     const query$ = this.apiService.saveEntries(this.dataEntriesMonthly);
-    const data = await this.apiResolver.Process(query$,true);
+    const data = await this.apiResolver.Process(query$);
 
     let query = `Element:{Name:'${this.selectedShape.name}'} Category:'Données Journallières'`;
     this.LastValues = [];
     const query2$ = this.apiService.getLastEntries(query);
-    this.LastValues = await this.apiResolver.Process(query2$,false);
+    this.LastValues = await this.apiResolver.Process(query2$);
   }
 
   async onDataShapeChange($event: any) {
@@ -72,7 +72,7 @@ export class AddDataComponent {
     let query = `Element:{Name:'${this.selectedShape.name}'} Category:'Données Journallières'`;
     //const entriesQuery$ = this.apiService.getEntries(query);
     const query$ = this.apiService.getEntries(query);
-    this.dataEntries = await this.apiResolver.Process(query$,false);
+    this.dataEntries = await this.apiResolver.Process(query$);
     this.hasDaily = this.dataEntries.values.length > 0;
 
     // Initialize enumeration values to 'None' if empty
@@ -88,7 +88,7 @@ export class AddDataComponent {
     let queryMonthly = `Element:{Name:'${this.selectedShape.name}'} Category:'Données Mensuelles'`;
     //const entriesQueryMonthly$ = this.apiService.getEntries(query);
     const queryMonthly$ = this.apiService.getEntries(queryMonthly);
-    this.dataEntriesMonthly = await this.apiResolver.Process(queryMonthly$,false);
+    this.dataEntriesMonthly = await this.apiResolver.Process(queryMonthly$);
     this.hasMonthly = this.dataEntriesMonthly.values.length > 0;
 
     // Initialize monthly enumeration values to 'None' if empty
@@ -103,7 +103,7 @@ export class AddDataComponent {
 
     this.LastValues = [];
     const query2$ = this.apiService.getLastEntries(query);
-    this.LastValues = await this.apiResolver.Process(query2$,false);
+    this.LastValues = await this.apiResolver.Process(query2$);
 
 
 

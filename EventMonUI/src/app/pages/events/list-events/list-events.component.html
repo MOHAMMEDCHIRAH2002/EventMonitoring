@@ -62,14 +62,16 @@
             </div><!--end col-->
             <div class="xl:col-span-2">
                 <div class="relative">
-                    <input type="text" name="startTime" [(ngModel)]="query.startTime" mwlFlatpickr [flatpickrOptions]="flatpickrOptions" class="ltr:pl-8 rtl:pr-8 search form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Date de debut" autocomplete="off">
-                    <lucide-angular name="calendar-days" [class]="'inline-block size-4 absolute ltr:left-2.5 rtl:right-2.5 top-2.5 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-600'"></lucide-angular>
+                    <input #startInput type="text" name="startTime" [(ngModel)]="query.startTime" (blur)="onBlurStartInput()"
+                    (input)="onInputChange($event, 'startTime')"  class="ltr:pl-8 rtl:pr-8 search form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Date de debut" autocomplete="off">
+                    <lucide-angular type="button" name="calendar-days" [class]="'inline-block size-4 absolute ltr:left-2.5 rtl:right-2.5 top-2.5 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-600'" (click)="openCalendar('startTime')"></lucide-angular>
                 </div>
             </div><!--end col-->
             <div class="xl:col-span-2">
                 <div class="relative">
-                    <input type="text" name="endTime" [(ngModel)]="query.endTime" mwlFlatpickr [flatpickrOptions]="{'enableTime':true,'dateFormat':'Y-m-d H:i'}" class="ltr:pl-8 rtl:pr-8 search form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Date de fin" autocomplete="off">
-                    <lucide-angular name="calendar-days" [class]="'inline-block size-4 absolute ltr:left-2.5 rtl:right-2.5 top-2.5 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-600'"></lucide-angular>
+                    <input #endInput type="text" name="endTime" [(ngModel)]="query.endTime" (blur)="onBlurEndInput()"
+                    (input)="onInputChange($event, 'endTime')" class="ltr:pl-8 rtl:pr-8 search form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Date de fin" autocomplete="off">
+                    <lucide-angular type="button" name="calendar-days" [class]="'inline-block size-4 absolute ltr:left-2.5 rtl:right-2.5 top-2.5 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-600'" (click)="openCalendar('endTime')"></lucide-angular>
                 </div>
             </div><!--end col-->
             <div class="xl:col-span-2">

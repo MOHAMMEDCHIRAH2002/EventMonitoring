@@ -7,8 +7,11 @@ import { ToastrService } from 'ngx-toastr';
 import Swal from 'sweetalert2';
 import { environment } from '../../../environments/environment';
 
-@Injectable({ providedIn: 'root' })
 
+
+export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE';
+
+@Injectable({ providedIn: 'root' })
 export class ApiService {
 
 
@@ -17,41 +20,44 @@ export class ApiService {
   get apiUrl(): string {
     return environment.apiUrl;
   }
+  
 
-  get<T>(url: string): Observable<Result<T>> {
-    return this.http.get<Result<T>>(url).pipe(
-      catchError(error => this.handleError<T>(error))
-    );
-  }
+  get<T>(url: string): Observable<TypedResult<T>> {
+  return this.http.get<Result<T>>(url).pipe(
+    map(res => ({ ...res, method: 'GET' as HttpMethod })),
+    catchError(error => this.handleError<T>(error, 'GET'))
+  );
+}
 
-  put<T>(url: string, body: any): Observable<Result<T>> {
-    //   return this.http.put<T>(url, body).pipe(
-    //     map(data => ({ value: data, isSuccess: true } as Result<T>)),
-    //     catchError(error => this.handleError<T>(error))
-    //   );
-    return this.http.put<Result<T>>(url, body).pipe(
-      catchError(error => this.handleError<T>(error))
-    );
-  }
+  put<T>(url: string, body: any): Observable<TypedResult<T>> {
+  return this.http.put<Result<T>>(url, body).pipe(
+    map(res => ({ ...res, method: 'PUT' as HttpMethod })),
+    catchError(error => this.handleError<T>(error, 'PUT'))
+  );
+}
 
-  post<T>(url: string, body: any): Observable<Result<T>> {
-    return this.http.post<Result<T>>(url, body).pipe(
-      catchError(error => this.handleError<T>(error))
-    );
-  }
+  post<T>(url: string, body: any): Observable<TypedResult<T>> {
+  return this.http.post<Result<T>>(url, body).pipe(
+    map(res => ({ ...res, method: 'POST' as HttpMethod })),
+    catchError(error => this.handleError<T>(error, 'POST'))
+  );
+}
 
   // Add methods for POST, DELETE, etc.
 
-  private handleError<T>(error: HttpErrorResponse): Observable<Result<T>> {
-    const errMsg = error.error.error || error.message || 'An unknown error occurred';
-    return of({ error: errMsg, isSuccess: false } as Result<T>);
-  }
+  private handleError<T>(error: HttpErrorResponse, method: HttpMethod): Observable<TypedResult<T>> {
+  const errMsg = error.error.error || error.message || 'An unknown error occurred';
+  return of({ error: errMsg, isSuccess: false, method } as TypedResult<T>);
+}
 
 
 
-  deleteData<T>(url: any): Observable<Result<T>> {
-    return this.http.delete<Result<T>>(url);
-  }
+  deleteData<T>(url: any): Observable<TypedResult<T>> {
+  return this.http.delete<Result<T>>(url).pipe(
+    map(res => ({ ...res, method: 'DELETE' as HttpMethod })),
+    catchError(error => this.handleError<T>(error, 'DELETE'))
+  );
+}
 
   protected MapToNew<T>(Ctor: Constructable<T>): SideFuncOne<Result<T>> {
     return (res: Result<T>): Result<T> => {
@@ -77,54 +83,49 @@ export class ApiService {
 export class ResponseResolver {
   constructor(public toastService: ToastrService) { }
 
-  public Resolve<T>(source$: Observable<Result<T>> ,showToast:boolean=true): Observable<T> {
+  public Resolve<T>(source$: Observable<TypedResult<T>>): Observable<T> {
     let result$ = of(null).pipe(
       tap(this.closeAlert),
       tap(this.showLoading),
       switchMap(() => source$),
       tap(this.closeAlert),
-      map(this.handleResponse(showToast ? this.showError :null, showToast))
+      map(this.handleResponse(this.showError))
     )
     //= source$
     return result$;
   }
 
-  public async Process<T>(source$: Observable<Result<T>> ,showToast:boolean=true): Promise<T> {
-    let resultQuery$ = this.Resolve(source$, showToast);
+  public async Process<T>(source$: Observable<TypedResult<T>>): Promise<T> {
+    let resultQuery$ = this.Resolve(source$);
     return firstValueFrom(resultQuery$);
-
   }
-  private handleResponse<T>(onError: any, showToast:boolean=true): SideFunc<Result<T>, T> {
-
-    let sideAction = (response: Result<T>) => {
+  
+  private handleResponse<T>(onError: any): SideFunc<TypedResult<T>, T> {
+    return (response: TypedResult<T>) => {
+      const showToast = response.method !== 'GET';
 
       if (response.isSuccess) {
-        if (showToast){
-          this.toastService.success('Succes', '', {
-          timeOut: 3000,
-          positionClass: 'toast-top-right',
-          closeButton: true
-        });
+        if (showToast) {
+          this.toastService.success('Succès', '', {
+            timeOut: 3000,
+            positionClass: 'toast-top-right',
+            closeButton: true
+          });
         }
         return response.value as T;
-      }
-      else {
+      } else {
         const errorMsg = response.error || 'Une erreur est survenue.';
+          this.toastService.error(errorMsg, 'Erreur', {
+            timeOut: 5000,
+            positionClass: 'toast-top-right',
+            closeButton: true
+          });
+        
 
-      
-      this.toastService.error(errorMsg, 'Erreur', {
-        timeOut: 5000,
-        positionClass: 'toast-top-right',
-        closeButton: true
-      });
-
-      if (onError) {
-        onError(errorMsg);
+        if (onError) onError(errorMsg);
+        return null;
       }
-      }
-      return null
-    }
-    return sideAction;
+    };
   }
 
   private showError(errorMessage: string) {
@@ -155,5 +156,14 @@ export class ResponseResolver {
     Swal.close();
   }
 }
+
+export interface TypedResult<T> extends Result<T> {
+  method?: HttpMethod;
+}
+
+
+
+
+
 
 
