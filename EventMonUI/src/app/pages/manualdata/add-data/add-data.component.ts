@@ -25,9 +25,9 @@ export class AddDataComponent {
   dataEntriesMonthly: DataEntryValues = new DataEntryValues();
   dataShapes: ManualDataShape[] = [];
   selectedShape: ManualDataShape = new ManualDataShape();
-  LastValues: DataSeries[] =  [];
-  hasDaily: boolean =  false;
-  hasMonthly: boolean =  false;
+  LastValues: DataSeries[] = [];
+  hasDaily: boolean = false;
+  hasMonthly: boolean = false;
   constructor(private apiService: ManualDataService, private apiResolver: ResponseResolver) { }
   ngOnInit(): void {
     this.getManualDataShapes();
@@ -36,33 +36,33 @@ export class AddDataComponent {
 
   async getManualDataShapes() {
     const query$ = this.apiService.getManualDataShapes("Category:'DataEntry'");
-    const data = await this.apiResolver.Process(query$);  
+    const data = await this.apiResolver.Process(query$,false);
     this.dataShapes = data;
-    
+
   }
 
 
   async saveEntries() {
- 
+
     const query$ = this.apiService.saveEntries(this.dataEntries);
-    const data = await this.apiResolver.Process(query$);  
-    
+    const data = await this.apiResolver.Process(query$,true);
+
     let query = `Element:{Name:'${this.selectedShape.name}'} Category:'Données Journallières'`;
     this.LastValues = [];
     const query2$ = this.apiService.getLastEntries(query);
-    this.LastValues = await this.apiResolver.Process(query2$);  
+    this.LastValues = await this.apiResolver.Process(query2$,false);
   }
 
 
   async saveMonthlyEntries() {
- 
+
     const query$ = this.apiService.saveEntries(this.dataEntriesMonthly);
-    const data = await this.apiResolver.Process(query$);  
-    
+    const data = await this.apiResolver.Process(query$,true);
+
     let query = `Element:{Name:'${this.selectedShape.name}'} Category:'Données Journallières'`;
     this.LastValues = [];
     const query2$ = this.apiService.getLastEntries(query);
-    this.LastValues = await this.apiResolver.Process(query2$);  
+    this.LastValues = await this.apiResolver.Process(query2$,false);
   }
 
   async onDataShapeChange($event: any) {
@@ -72,9 +72,9 @@ export class AddDataComponent {
     let query = `Element:{Name:'${this.selectedShape.name}'} Category:'Données Journallières'`;
     //const entriesQuery$ = this.apiService.getEntries(query);
     const query$ = this.apiService.getEntries(query);
-    this.dataEntries = await this.apiResolver.Process(query$);
+    this.dataEntries = await this.apiResolver.Process(query$,false);
     this.hasDaily = this.dataEntries.values.length > 0;
-    
+
     // Initialize enumeration values to 'None' if empty
     if (this.dataEntries.values) {
       this.dataEntries.values.forEach(item => {
@@ -84,11 +84,11 @@ export class AddDataComponent {
         }
       });
     }
-    
+
     let queryMonthly = `Element:{Name:'${this.selectedShape.name}'} Category:'Données Mensuelles'`;
     //const entriesQueryMonthly$ = this.apiService.getEntries(query);
     const queryMonthly$ = this.apiService.getEntries(queryMonthly);
-    this.dataEntriesMonthly = await this.apiResolver.Process(queryMonthly$);
+    this.dataEntriesMonthly = await this.apiResolver.Process(queryMonthly$,false);
     this.hasMonthly = this.dataEntriesMonthly.values.length > 0;
 
     // Initialize monthly enumeration values to 'None' if empty
@@ -103,17 +103,17 @@ export class AddDataComponent {
 
     this.LastValues = [];
     const query2$ = this.apiService.getLastEntries(query);
-    this.LastValues = await this.apiResolver.Process(query2$);  
-    
-    
-    
+    this.LastValues = await this.apiResolver.Process(query2$,false);
+
+
+
   }
 
 
   async onValueChange(newValue: any, item: any) {
-   
+
     item.value = newValue;
-    
+
     // Handle validation for both enumeration and text inputs
     if (item.type === 'AFEnumerationValue') {
       // For enumeration values, check if 'None' is selected or if value is empty
@@ -134,4 +134,23 @@ export class AddDataComponent {
       }
     }
   }
+
+  compareEnum = (a: any, b: any) => {
+  return a === b;
+}
+
+
+  isInvalidEnumValue(value: string): boolean {
+    const forbidden = ['None', 'Aucun', '', null, undefined];
+    return forbidden.includes((value || '').toString().trim());
+  }
+
+  hasInvalidEnumValues(values: any[]): boolean {
+  return values.some(item =>
+    item.type === 'AFEnumerationValue' &&
+    this.isInvalidEnumValue(item.value)
+  );
+}
+
+
 }

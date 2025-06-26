@@ -77,33 +77,35 @@ export class ApiService {
 export class ResponseResolver {
   constructor(public toastService: ToastrService) { }
 
-  public Resolve<T>(source$: Observable<Result<T>>): Observable<T> {
+  public Resolve<T>(source$: Observable<Result<T>> ,showToast:boolean=true): Observable<T> {
     let result$ = of(null).pipe(
       tap(this.closeAlert),
       tap(this.showLoading),
       switchMap(() => source$),
       tap(this.closeAlert),
-      map(this.handleResponse(this.showError))
+      map(this.handleResponse(showToast ? this.showError :null, showToast))
     )
     //= source$
     return result$;
   }
 
-  public async Process<T>(source$: Observable<Result<T>>): Promise<T> {
-    let resultQuery$ = this.Resolve(source$);
+  public async Process<T>(source$: Observable<Result<T>> ,showToast:boolean=true): Promise<T> {
+    let resultQuery$ = this.Resolve(source$, showToast);
     return firstValueFrom(resultQuery$);
 
   }
-  private handleResponse<T>(onError: any): SideFunc<Result<T>, T> {
+  private handleResponse<T>(onError: any, showToast:boolean=true): SideFunc<Result<T>, T> {
 
     let sideAction = (response: Result<T>) => {
 
       if (response.isSuccess) {
-        this.toastService.success('Succes', '', {
+        if (showToast){
+          this.toastService.success('Succes', '', {
           timeOut: 3000,
           positionClass: 'toast-top-right',
           closeButton: true
         });
+        }
         return response.value as T;
       }
       else {
