@@ -11,6 +11,8 @@ import { CommonModule } from '@angular/common';
 import { ResponseResolver } from '../../../core/services/api.service';
 import { ListDataComponent } from "../list-data/list-data.component";
 import { DataSeries } from '../../../store/Dashboard/dashboard.model';
+import { ViewChild } from '@angular/core';
+import { NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-add-data',
@@ -20,6 +22,10 @@ import { DataSeries } from '../../../store/Dashboard/dashboard.model';
   styleUrl: './add-data.component.scss'
 })
 export class AddDataComponent {
+
+  @ViewChild('dailyForm') dailyFormRef!: NgForm;
+  @ViewChild('monthlyForm') monthlyFormRef!: NgForm;
+
 
   dataEntries: DataEntryValues = new DataEntryValues();
   dataEntriesMonthly: DataEntryValues = new DataEntryValues();
@@ -105,6 +111,13 @@ export class AddDataComponent {
     const query2$ = this.apiService.getLastEntries(query);
     this.LastValues = await this.apiResolver.Process(query2$);
 
+    setTimeout(() => {
+      if (this.dailyFormRef) {
+        this.dailyFormRef.resetForm(this.dataEntries);
+      }
+      
+    }, 0);
+
 
 
   }
@@ -136,8 +149,8 @@ export class AddDataComponent {
   }
 
   compareEnum = (a: any, b: any) => {
-  return a === b;
-}
+    return a === b;
+  }
 
 
   isInvalidEnumValue(value: string): boolean {
@@ -146,11 +159,11 @@ export class AddDataComponent {
   }
 
   hasInvalidEnumValues(values: any[]): boolean {
-  return values.some(item =>
-    item.type === 'AFEnumerationValue' &&
-    this.isInvalidEnumValue(item.value)
-  );
-}
+    return values.some(item =>
+      item.type === 'AFEnumerationValue' &&
+      this.isInvalidEnumValue(item.value)
+    );
+  }
 
 
 }
