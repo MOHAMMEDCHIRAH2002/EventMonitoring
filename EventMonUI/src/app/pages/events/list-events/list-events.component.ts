@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject,ElementRef,ViewChild } from '@angular/core';
+import { Component, OnInit, inject, ElementRef, ViewChild } from '@angular/core';
 import { PageTitleComponent } from '../../../shared/page-title/page-title.component';
 import { Options } from 'flatpickr/dist/types/options';
 
@@ -25,12 +25,12 @@ import flatpickr from 'flatpickr';
 @Component({
   selector: 'app-list-events',
   standalone: true,
-  imports: [CommonModule, PageTitleComponent, CountUpModule, NgxDatatableModule,  MDModalModule, FlatpickrModule, LucideAngularModule, FormsModule, NGXPagination, NgSelectModule],
+  imports: [CommonModule, PageTitleComponent, CountUpModule, NgxDatatableModule, MDModalModule, FlatpickrModule, LucideAngularModule, FormsModule, NGXPagination, NgSelectModule],
   templateUrl: './list-events.component.html',
   styleUrl: './list-events.component.scss',
   providers: [{ provide: LUCIDE_ICONS, multi: true, useValue: new LucideIconProvider(icons) }]
 })
-export class ListEventsComponent implements OnInit{
+export class ListEventsComponent implements OnInit {
 
 
 
@@ -54,77 +54,88 @@ export class ListEventsComponent implements OnInit{
   };
   eventsCount: number = 0;
   constructor(
-    private apiService: EventsService, 
-    private databus: DataBusService,  
-    private apiResolver: ResponseResolver, 
-    private router:Router, 
+    private apiService: EventsService,
+    private databus: DataBusService,
+    private apiResolver: ResponseResolver,
+    private router: Router,
     private route: ActivatedRoute,
     private modalsrv: ModalService) { }
 
-  
+
   async ngOnInit() {
+    // 1. Check sessionStorage for saved time frame AVANT toute initialisation
+    const savedStartTime = localStorage.getItem('events_startTime');
+    const savedEndTime = localStorage.getItem('events_endTime');
+
+    this.query.startTime = savedStartTime || '*-2y';
+    this.query.endTime = savedEndTime || '*';
+
+    // Charger les équipements ensuite
     await this.getEquipments();
+
+    // Appliquer les query params si présents
     const params = this.route.snapshot.queryParams;
     const eqName = params['eqName'];
     const eqType = params['eqType'];
-  
-    // Check if query parameters are present
     if (eqName && eqType) {
       this.selectedEquipment = this.equipments.find(
         x => x.name.toLowerCase() === eqName.toLowerCase() && x.type.toLowerCase() === eqType.toLowerCase()
       );
-    } 
+    }
 
     await this.fetchStopEvents();
-
   }
 
   async getEquipments() {
     const query$ = this.apiService.GetEquipments("");
-    this.equipments = await this.apiResolver.Process(query$);    
-    this.selectedEquipment = this.equipments[0];  
+    this.equipments = await this.apiResolver.Process(query$);
+    this.selectedEquipment = this.equipments[0];
   }
-  async fetchStopEvents() {    
-    if(this.selectedEquipment != undefined){
-      this.query.equipmentName=this.selectedEquipment.name;
-      this.query.equipmentType=this.selectedEquipment.type;
+  async fetchStopEvents() {
+    // Save current time frame to sessionStorage on search
+     localStorage.setItem('events_startTime', this.query.startTime);
+     localStorage.setItem('events_endTime', this.query.endTime);
+
+    if (this.selectedEquipment != undefined) {
+      this.query.equipmentName = this.selectedEquipment.name;
+      this.query.equipmentType = this.selectedEquipment.type;
       const query$ = this.apiService.FindEvents(this.query);
-      const data = await this.apiResolver.Process(query$); 
+      const data = await this.apiResolver.Process(query$);
       this.stopEvents = data;
       this.allStopEvents = data;
       this.eventsCount = data.length;
-      this.totalItems = this.eventsCount;    
+      this.totalItems = this.eventsCount;
     } else {
-      
+
     }
-    
+
   }
 
-  onDelete(id: string){
+  onDelete(id: string) {
     this.modalsrv.open('deleteModal');
     this.EventToDeleteId = id;
   }
-  async deleteStopEvent(){
+  async deleteStopEvent() {
     const eventid = this.EventToDeleteId;
     this.clearEventToDeleteId();
     this.modalsrv.close('deleteModal');
-    if(eventid != ""){
+    if (eventid != "") {
       const delquery$ = this.apiService.DeleteEvent(eventid);
       const data = await this.apiResolver.Process(delquery$);
-    }   
+    }
   }
 
-  clearEventToDeleteId(){
+  clearEventToDeleteId() {
     this.EventToDeleteId = "";
   }
-  onEdit(arg0: StopEvent):void {
+  onEdit(arg0: StopEvent): void {
     //console.log(arg0);
     this.databus.emit<StopEvent>(arg0, arg0.id);
     this.databus.emit<Equipment>(this.selectedEquipment, "equipment");
     this.router.navigateByUrl(`events/edit/${arg0['id']}`);
   }
 
-  
+
 
   // Pagination
   onPageChange(pageNumber: number): void {
@@ -136,7 +147,7 @@ export class ListEventsComponent implements OnInit{
     return Math.min(this.startIndex + this.itemsPerPage, this.totalItems)
   }
 
-  updatePagedOrders(): void   {
+  updatePagedOrders(): void {
     this.startIndex = (this.currentPage - 1) * this.itemsPerPage;
     this.endIndex = this.startIndex + this.itemsPerPage;
     this.stopEvents = this.allStopEvents.slice(this.startIndex, this.endIndex);
@@ -178,33 +189,31 @@ export class ListEventsComponent implements OnInit{
   openCalendar(field: 'startTime' | 'endTime') {
     const inputRef = field === 'startTime' ? this.startInput : this.endInput;
     const previousValue = this.query[field];
-  
+
     const fpInstance = flatpickr(inputRef.nativeElement, {
-      enableTime: true,
-      dateFormat: 'Y-m-d H:i',
+      enableTime: false, // Désactiver la sélection de l'heure
+      dateFormat: 'Y-m-d', // Format sans heure ni minute
       allowInput: true,
-      defaultDate: previousValue.match(/^\*|-/) ? null : previousValue,
-  
+      defaultDate: previousValue.match(/^[\*|\-]/) ? null : previousValue,
+
       onClose: (selectedDates, dateStr, instance) => {
         if (selectedDates.length) {
           const date = selectedDates[0];
           const year = date.getFullYear();
           const month = String(date.getMonth() + 1).padStart(2, '0');
           const day = String(date.getDate()).padStart(2, '0');
-          const hour = String(date.getHours()).padStart(2, '0');
-          const minutes = String(date.getMinutes()).padStart(2, '0');
-          const formatted = `${year}-${month}-${day} ${hour}:${minutes}`;
-  
+          const formatted = `${year}-${month}-${day}`;
+
           this.query[field] = formatted;
         } else {
           this.query[field] = previousValue;
           inputRef.nativeElement.value = previousValue;
         }
-  
+
         instance.destroy();
       }
     });
-  
+
     fpInstance.open();
   }
 
@@ -212,13 +221,13 @@ export class ListEventsComponent implements OnInit{
     const value = event.target.value;
     this.query[field] = value;
   }
-  
+
   onBlurStartInput() {
     if (!this.query.startTime || this.query.startTime.trim() === '') {
       this.query.startTime = '*-2y';
     }
   }
-  
+
   onBlurEndInput() {
     if (!this.query.endTime || this.query.endTime.trim() === '') {
       this.query.endTime = '*';
