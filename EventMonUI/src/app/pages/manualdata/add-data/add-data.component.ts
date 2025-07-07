@@ -37,6 +37,12 @@ export class AddDataComponent {
   constructor(private apiService: ManualDataService, private apiResolver: ResponseResolver) { }
   ngOnInit(): void {
     this.getManualDataShapes();
+
+    
+  // Initialiser la date par défaut à hier
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  this.dataEntries.timeStamp = yesterday.toISOString().split('T')[0]; // format YYYY-MM-DD
   }
 
 
@@ -80,6 +86,12 @@ export class AddDataComponent {
     const query$ = this.apiService.getEntries(query);
     this.dataEntries = await this.apiResolver.Process(query$);
     this.hasDaily = this.dataEntries.values.length > 0;
+
+     if (!this.dataEntries.timeStamp || this.dataEntries.timeStamp.trim() === '') {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    this.dataEntries.timeStamp = yesterday.toISOString().split('T')[0];
+  }
 
     // Initialize enumeration values to 'None' if empty
     if (this.dataEntries.values) {
@@ -164,6 +176,7 @@ export class AddDataComponent {
       this.isInvalidEnumValue(item.value)
     );
   }
+  
 
 
 }
