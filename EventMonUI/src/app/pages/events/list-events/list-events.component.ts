@@ -31,6 +31,8 @@ import flatpickr from 'flatpickr';
   providers: [{ provide: LUCIDE_ICONS, multi: true, useValue: new LucideIconProvider(icons) }]
 })
 export class ListEventsComponent implements OnInit {
+  showPagination: boolean = true;
+  paginationKey: number = 0;
 
 
 
@@ -102,9 +104,19 @@ export class ListEventsComponent implements OnInit {
       const query$ = this.apiService.FindEvents(this.query);
       const data = await this.apiResolver.Process(query$);
       this.stopEvents = data;
-      this.allStopEvents = data;
+
+      //reverse data array to paginate in correct order from newest to oldest
+      this.allStopEvents = data.reverse();
       this.eventsCount = data.length;
       this.totalItems = this.eventsCount;
+
+      // Réinitialiser la page et la pagination
+      this.currentPage = 1;
+      this.showPagination = false;
+      this.updatePagedOrders();
+      setTimeout(() => {
+        this.showPagination = true;
+      }, 0);
     } else {
 
     }

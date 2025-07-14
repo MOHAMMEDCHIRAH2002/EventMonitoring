@@ -118,7 +118,7 @@
                         <div class="grow">
                             <p class="text-slate-500 dark:text-zink-200">Showing <b>{{getEndIndex()}}</b> of <b>{{ totalItems }}</b> Results</p>
                         </div>
-                        @if(totalItems > 0){
+                        @if(totalItems > 0 && showPagination){
                         <pagination-controls [currentPage]="currentPage" [boundryLinks]="false" previousLabel="Prev" nextLabel="Next" [itemsPerPage]="itemsPerPage" [total]="totalItems" (pageChanged)="onPageChange($event)">
 
                         </pagination-controls>
