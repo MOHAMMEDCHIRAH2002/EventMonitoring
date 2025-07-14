@@ -108,6 +108,9 @@
                         }@else if(column.prop === 'startTime' || column.prop === 'endTime') {
                             {{ value | date: 'short'}}
                         }@else if(column.prop === 'cause' ) { {{ value === 'Autre' ? 'Autre('+row["otherCause"]+')' : value}} }
+                        @else if(column.prop === 'duration') {
+                            {{ formatDuration(value) }}
+                        }
                         @else {
                         {{ value }}
                         }

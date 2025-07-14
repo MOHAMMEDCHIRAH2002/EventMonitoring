@@ -245,4 +245,23 @@ export class ListEventsComponent implements OnInit {
       this.query.endTime = '*';
     }
   }
+
+  formatDuration(duration: string): string {
+    if (!duration) return '';
+    // Remplacer la virgule par un point si besoin
+    const normalized = duration.replace(',', '.');
+    const floatVal = parseFloat(normalized);
+    if (isNaN(floatVal)) return duration;
+    const hours = Math.floor(floatVal);
+    const minutes = Math.round((floatVal - hours) * 60);
+    if (hours === 0 && minutes > 0) {
+      return `${minutes} min`;
+    } else if (hours > 0 && minutes > 0) {
+      return `${hours} h ${minutes} min`;
+    } else if (hours > 0) {
+      return `${hours} h`;
+    } else {
+      return '0 min';
+    }
+  }
 }
