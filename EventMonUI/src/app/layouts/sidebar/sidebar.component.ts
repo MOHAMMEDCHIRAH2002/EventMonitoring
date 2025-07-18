@@ -38,7 +38,7 @@ export class SidebarComponent {
     private authService = inject(TokenStorageService);
     constructor(
         public translate: TranslateService) {
-        translate.setDefaultLang('sp');
+        translate.setDefaultLang('fr');
     }
 
 

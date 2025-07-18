@@ -7,11 +7,12 @@ import { FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { ResponseResolver } from '../../../core/services/api.service';
 import { Router } from '@angular/router';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-add-event',
   standalone: true,
-  imports: [PageTitleComponent, FlatpickrModule, FormsModule, NgSelectModule],
+  imports: [PageTitleComponent, FlatpickrModule, FormsModule, NgSelectModule, TranslateModule],
   templateUrl: './add-event.component.html',
   styleUrl: './add-event.component.scss'
 })
@@ -30,7 +31,8 @@ export class AddEventComponent {
 
   constructor(private apiService: EventsService, 
               private apiResolver: ResponseResolver,
-              private router: Router) { }
+              private router: Router,
+              private translate: TranslateService) { }
 
   ngOnInit(): void {
     this.getEquipments();
