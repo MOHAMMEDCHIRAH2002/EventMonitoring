@@ -11,11 +11,12 @@ import { CommonModule } from '@angular/common';
 import { ResponseResolver } from '../../../core/services/api.service';
 import { ListDataComponent } from "../list-data/list-data.component";
 import { DataSeries } from '../../../store/Dashboard/dashboard.model';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-add-data',
   standalone: true,
-  imports: [CommonModule, PageTitleComponent, FormsModule, NgSelectModule, FlatpickrModule, LucideAngularModule, ListDataComponent],
+  imports: [CommonModule, PageTitleComponent, FormsModule, NgSelectModule, FlatpickrModule, LucideAngularModule, ListDataComponent, TranslateModule],
   templateUrl: './add-data.component.html',
   styleUrl: './add-data.component.scss'
 })

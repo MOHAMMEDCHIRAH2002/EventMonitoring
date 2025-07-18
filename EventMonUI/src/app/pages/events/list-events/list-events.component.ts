@@ -18,17 +18,18 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { DataBusService } from '../../../core/services/data-bus.service';
 import { ModalService } from '../../../Component/modals/modal.service';
 import { EventsService } from '../../../core/services/eventmonapi/events.service';
+import { TranslateModule } from '@ngx-translate/core';
 //import { ExcelExportService } from '@slickgrid-universal/excel-export';
 
 @Component({
   selector: 'app-list-events',
   standalone: true,
-  imports: [CommonModule, PageTitleComponent, CountUpModule, NgxDatatableModule,  MDModalModule, FlatpickrModule, LucideAngularModule, FormsModule, NGXPagination, NgSelectModule],
+  imports: [CommonModule, PageTitleComponent, CountUpModule, NgxDatatableModule, MDModalModule, FlatpickrModule, LucideAngularModule, FormsModule, NGXPagination, NgSelectModule, TranslateModule],
   templateUrl: './list-events.component.html',
   styleUrl: './list-events.component.scss',
   providers: [{ provide: LUCIDE_ICONS, multi: true, useValue: new LucideIconProvider(icons) }]
 })
-export class ListEventsComponent implements OnInit{
+export class ListEventsComponent implements OnInit {
 
 
 
@@ -52,26 +53,26 @@ export class ListEventsComponent implements OnInit{
   };
   eventsCount: number = 0;
   constructor(
-    private apiService: EventsService, 
-    private databus: DataBusService,  
-    private apiResolver: ResponseResolver, 
-    private router:Router, 
+    private apiService: EventsService,
+    private databus: DataBusService,
+    private apiResolver: ResponseResolver,
+    private router: Router,
     private route: ActivatedRoute,
     private modalsrv: ModalService) { }
 
-  
+
   async ngOnInit() {
     await this.getEquipments();
     const params = this.route.snapshot.queryParams;
     const eqName = params['eqName'];
     const eqType = params['eqType'];
-  
+
     // Check if query parameters are present
     if (eqName && eqType) {
       this.selectedEquipment = this.equipments.find(
         x => x.name.toLowerCase() === eqName.toLowerCase() && x.type.toLowerCase() === eqType.toLowerCase()
       );
-    } 
+    }
 
     await this.fetchStopEvents();
 
@@ -79,50 +80,50 @@ export class ListEventsComponent implements OnInit{
 
   async getEquipments() {
     const query$ = this.apiService.GetEquipments("");
-    this.equipments = await this.apiResolver.Process(query$);    
-    this.selectedEquipment = this.equipments[0];  
+    this.equipments = await this.apiResolver.Process(query$);
+    this.selectedEquipment = this.equipments[0];
   }
-  async fetchStopEvents() {    
-    if(this.selectedEquipment != undefined){
-      this.query.equipmentName=this.selectedEquipment.name;
-      this.query.equipmentType=this.selectedEquipment.type;
+  async fetchStopEvents() {
+    if (this.selectedEquipment != undefined) {
+      this.query.equipmentName = this.selectedEquipment.name;
+      this.query.equipmentType = this.selectedEquipment.type;
       const query$ = this.apiService.FindEvents(this.query);
-      const data = await this.apiResolver.Process(query$); 
+      const data = await this.apiResolver.Process(query$);
       this.stopEvents = data;
       this.allStopEvents = data;
       this.eventsCount = data.length;
-      this.totalItems = this.eventsCount;    
+      this.totalItems = this.eventsCount;
     } else {
-      
+
     }
-    
+
   }
 
-  onDelete(id: string){
+  onDelete(id: string) {
     this.modalsrv.open('deleteModal');
     this.EventToDeleteId = id;
   }
-  async deleteStopEvent(){
+  async deleteStopEvent() {
     const eventid = this.EventToDeleteId;
     this.clearEventToDeleteId();
     this.modalsrv.close('deleteModal');
-    if(eventid != ""){
+    if (eventid != "") {
       const delquery$ = this.apiService.DeleteEvent(eventid);
       const data = await this.apiResolver.Process(delquery$);
-    }   
+    }
   }
 
-  clearEventToDeleteId(){
+  clearEventToDeleteId() {
     this.EventToDeleteId = "";
   }
-  onEdit(arg0: StopEvent):void {
+  onEdit(arg0: StopEvent): void {
     //console.log(arg0);
     this.databus.emit<StopEvent>(arg0, arg0.id);
     this.databus.emit<Equipment>(this.selectedEquipment, "equipment");
     this.router.navigateByUrl(`events/edit/${arg0['id']}`);
   }
 
-  
+
 
   // Pagination
   onPageChange(pageNumber: number): void {
@@ -134,23 +135,21 @@ export class ListEventsComponent implements OnInit{
     return Math.min(this.startIndex + this.itemsPerPage, this.totalItems)
   }
 
-  updatePagedOrders(): void   {
+  updatePagedOrders(): void {
     this.startIndex = (this.currentPage - 1) * this.itemsPerPage;
     this.endIndex = this.startIndex + this.itemsPerPage;
     this.stopEvents = this.allStopEvents.slice(this.startIndex, this.endIndex);
   }
 
   columns = [
-    // { name: '#', prop: 'id' },
-    { name: 'Date de début', prop: 'startTime' },
-    { name: 'Date de fin', prop: 'endTime' },
-    { name: 'Durée (h)', prop: 'duration' },
-    { name: 'Atelier', prop: 'equipment' },
-    { name: 'Status', prop: 'isAcknowledged' },
-    { name: 'Type', prop: 'type' },
-    { name: 'Cause', prop: 'cause' },
-    //{ name: 'Categorie', prop: 'category' },
-    { name: 'Action', prop: 'actions' }
+    { nameKey: 'EVENTS.TABLE.START_TIME', prop: 'startTime' },
+    { nameKey: 'EVENTS.TABLE.END_TIME', prop: 'endTime' },
+    { nameKey: 'EVENTS.TABLE.DURATION', prop: 'duration' },
+    { nameKey: 'EVENTS.TABLE.EQUIPMENT', prop: 'equipment' },
+    { nameKey: 'EVENTS.TABLE.ACKNOWLEDGED', prop: 'isAcknowledged' },
+    { nameKey: 'EVENTS.TABLE.TYPE', prop: 'type' },
+    { nameKey: 'EVENTS.TABLE.CAUSE', prop: 'cause' },
+    { nameKey: 'EVENTS.TABLE.ACTIONS', prop: 'actions' }
   ]
 
   flatpickrOptions: Options = {

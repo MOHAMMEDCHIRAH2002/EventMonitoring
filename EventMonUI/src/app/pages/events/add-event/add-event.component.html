@@ -1,17 +1,17 @@
-<app-page-title [title]="'Ajout d\'un evenement d\'arret'" [pagetitle]="'Suivi des arrets'"></app-page-title>
+<app-page-title [title]="'EVENTS.PAGE_TITLES.ADD_EVENT' | translate" [pagetitle]="'EVENTS.BREADCRUMBS.STOP_TRACKING' | translate"></app-page-title>
 
 
 <div class="grid grid-cols-1 xl:grid-cols-12 gap-x-5">
     <div class="xl:col-span-9">
         <div class="card">
             <div class="card-body">
-                <h6 class="mb-4 text-15 grow">Ajouter un arret </h6>
+                <h6 class="mb-4 text-15 grow">{{ 'EVENTS.FORM.ADD_STOP' | translate }}</h6>
                 <form action="javascript:void(0);">
                     <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-12">
                         <div class="xl:col-span-6">
                             <div>
                                 <label for="equipment"
-                                    class="inline-block mb-2 text-base font-medium">Equipement</label>
+                                    class="inline-block mb-2 text-base font-medium">{{ 'EVENTS.FORM.EQUIPMENT' | translate }}</label>
                                 <div class="relative">
                                     <ng-select [items]="equipments" bindLabel="name" [(ngModel)]="selectedEquipment"
                                         (change)="onEquipmentChange($event)" name="equipment" id="equipment">
@@ -26,8 +26,7 @@
 
                             @if (this.selectedEquipment) {
                             <div>
-                                <label for="employeeId" class="inline-block mb-2 text-base font-medium">Equipement
-                                    selectionne</label>
+                                <label for="employeeId" class="inline-block mb-2 text-base font-medium">{{ 'EVENTS.FORM.SELECTED_EQUIPMENT' | translate }}</label>
                                 <input type="text" id="employeeId"
                                     class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200"
                                     value="{{selectedEquipment.name}}" disabled>
@@ -37,10 +36,10 @@
 
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="leaveType" class="inline-block mb-2 text-base font-medium">Categorie</label>
+                                <label for="leaveType" class="inline-block mb-2 text-base font-medium">{{ 'EVENTS.FORM.CATEGORY' | translate }}</label>
                                 <select class="form-input border-slate-200 focus:outline-none focus:border-custom-500"
                                     data-choices data-choices-search-false name="leaveType" id="leaveType">
-                                    <option value="">Choisir categorie d'arret</option>
+                                    <option value="">{{ 'EVENTS.PLACEHOLDERS.CHOOSE_STOP_CATEGORY' | translate }}</option>
                                     <option value="Medical Leave">Categorie 1</option>
                                     <option value="Casual Leave">Categorie 2</option>
                                     <option value="Sick Leave">Categorie 3</option>
@@ -50,48 +49,48 @@
                         </div><!--end col-->
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="stopType" class="inline-block mb-2 text-base font-medium">Type</label>
+                                <label for="stopType" class="inline-block mb-2 text-base font-medium">{{ 'EVENTS.FORM.TYPE' | translate }}</label>
 
                                 <div class="relative">
                                     <ng-select [items]="eventTypes" bindLabel="name" [(ngModel)]="selectedEventType"
                                         (change)="onEventTypeChange($event)" name="stopType" id="stopType">
                                         <ng-template ng-optgroup-tmp let-item="item">
-                                            {{item.name || 'Unnamed group'}}
+                                            {{item.name || ('EVENTS.PLACEHOLDERS.UNNAMED_GROUP' | translate)}}
                                         </ng-template>
                                     </ng-select>
                                 </div>
                             </div>
                         </div><!--end col-->
                         <div class="md:col-span-2 xl:col-span-12">
-                            <label for="stopCause" class="inline-block mb-2 text-base font-medium">Cause de l'arrêt</label>
+                            <label for="stopCause" class="inline-block mb-2 text-base font-medium">{{ 'EVENTS.FORM.STOP_CAUSE' | translate }}</label>
 
                             <div class="relative">
                                 <ng-select [items]="eventCauses" bindLabel="name" [(ngModel)]="selectedStopCause"
                                     (change)="onEventCausechange()" name="stopCause" id="stopCause">
                                     <ng-template ng-optgroup-tmp let-item="item">
-                                        {{item.name || 'Unnamed group'}}
+                                        {{item.name || ('EVENTS.PLACEHOLDERS.UNNAMED_GROUP' | translate)}}
                                     </ng-template>
                                 </ng-select>
                             </div>
                         </div>
                         <div class="xl:col-span-6">
-                            <label for="startTime" class="inline-block mb-2 text-base font-medium">Date de debut</label>
+                            <label for="startTime" class="inline-block mb-2 text-base font-medium">{{ 'EVENTS.FORM.START_DATE' | translate }}</label>
                             <input type="text" name="startTime" id="startTime" [(ngModel)]="newStopEvent.startTime"
                                 mwlFlatpickr [flatpickrOptions]="{'enableTime':true,'dateFormat':'Y-m-d H:i'}"
                                 class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200"
-                                placeholder="Select date" data-provider="flatpickr" data-date-format="d M, Y">
+                                [placeholder]="'COMMON.PLACEHOLDER.SELECT_DATE' | translate" data-provider="flatpickr" data-date-format="d M, Y">
                         </div>
                         <div class="xl:col-span-6">
-                            <label for="endTime" class="inline-block mb-2 text-base font-medium">Date de fin</label>
+                            <label for="endTime" class="inline-block mb-2 text-base font-medium">{{ 'EVENTS.FORM.END_DATE' | translate }}</label>
                             <input type="text" name="endTime" id="endTime" [(ngModel)]="newStopEvent.endTime"
                                 mwlFlatpickr [flatpickrOptions]="{'enableTime':true,'dateFormat':'Y-m-d H:i'}"
                                 class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200"
-                                placeholder="Select date" data-provider="flatpickr" data-date-format="d M, Y">
+                                [placeholder]="'COMMON.PLACEHOLDER.SELECT_DATE' | translate" data-provider="flatpickr" data-date-format="d M, Y">
                         </div>
                         <div class="xl:col-span-2">
                             <div>
                                 <label for="numberOfDayLeaves"
-                                    class="inline-block mb-2 text-base font-medium">Aquitter</label>
+                                    class="inline-block mb-2 text-base font-medium">{{ 'EVENTS.FORM.ACKNOWLEDGE' | translate }}</label>
                                 <!-- <input type="text" id="numberOfDayLeaves" class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" value="01" disabled> -->
                             </div>
                             <div
@@ -104,14 +103,14 @@
                             </div>
                             <label for="isAknowledged"
                                 class="inline-block font-medium text-15">{{newStopEvent.isAcknowledged?
-                                'Oui':'Non'}}</label>
+                                ('COMMON.YES' | translate):('COMMON.NO' | translate)}}</label>
                         </div>
 
                         <div class="md:col-span-2 xl:col-span-9 xl:col-end-13">
 
                             @if (newStopEvent.isAcknowledged) {
                             <div>
-                                <label for="reasonInput" class="inline-block mb-2 text-base font-medium">Reason</label>
+                                <label for="reasonInput" class="inline-block mb-2 text-base font-medium">{{ 'EVENTS.FORM.REASON' | translate }}</label>
                                 <textarea
                                     class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200"
                                     id="reasonInput" rows="3"></textarea>
@@ -121,9 +120,9 @@
                     </div><!--end grid-->
                     <div class="flex justify-end gap-2 mt-4">
                         <button type="reset"
-                            class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-700 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Reset</button>
+                            class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-700 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">{{ 'COMMON.RESET' | translate }}</button>
                         <button type="button" (click)="createStopEvent()"
-                            class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">Enregistrer</button>
+                            class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">{{ 'COMMON.SAVE' | translate }}</button>
                     </div>
                 </form>
             </div>
@@ -139,22 +138,22 @@
                     <table class="w-full mb-0">
                         <tbody>
                             <tr>
-                                <td class="px-3.5 py-2.5 first:pl-0 last:pr-0 border-y border-transparent">Nombre des evenement
+                                <td class="px-3.5 py-2.5 first:pl-0 last:pr-0 border-y border-transparent">{{ 'EVENTS.STATISTICS.EVENT_COUNT' | translate }}
                                 </td>
                                 <th class="px-3.5 py-2.5 first:pl-0 last:pr-0 border-y border-transparent">04</th>
                             </tr>
                             <tr>
-                                <td class="px-3.5 py-2.5 first:pl-0 last:pr-0 border-y border-transparent">Dernier Evenement
+                                <td class="px-3.5 py-2.5 first:pl-0 last:pr-0 border-y border-transparent">{{ 'EVENTS.STATISTICS.LAST_EVENT' | translate }}
                                 </td>
                                 <th class="px-3.5 py-2.5 first:pl-0 last:pr-0 border-y border-transparent">08</th>
                             </tr>
                             <tr>
-                                <td class="px-3.5 py-2.5 first:pl-0 last:pr-0 border-y border-transparent">Duree Maximum
+                                <td class="px-3.5 py-2.5 first:pl-0 last:pr-0 border-y border-transparent">{{ 'EVENTS.STATISTICS.MAX_DURATION' | translate }}
                                 </td>
                                 <th class="px-3.5 py-2.5 first:pl-0 last:pr-0 border-y border-transparent">03</th>
                             </tr>
                             <tr>
-                                <td class="px-3.5 py-2.5 first:pl-0 last:pr-0 border-y border-transparent">Indice de Disponiblite
+                                <td class="px-3.5 py-2.5 first:pl-0 last:pr-0 border-y border-transparent">{{ 'EVENTS.STATISTICS.AVAILABILITY_INDEX' | translate }}
                                 </td>
                                 <th class="px-3.5 py-2.5 first:pl-0 last:pr-0 border-y border-transparent">12%</th>
                             </tr>

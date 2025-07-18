@@ -9,12 +9,13 @@ import { FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { DataBusService } from '../../../core/services/data-bus.service';
 import { CommonModule } from '@angular/common';
+import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-edit-event',
   templateUrl: './edit-event.component.html',
   standalone: true,
-  imports: [PageTitleComponent, FlatpickrModule, FormsModule, NgSelectModule,CommonModule],
+  imports: [PageTitleComponent, FlatpickrModule, FormsModule, NgSelectModule,CommonModule, TranslateModule],
   styleUrls: ['./edit-event.component.scss']
 })
 export class EditEventComponent implements OnInit {

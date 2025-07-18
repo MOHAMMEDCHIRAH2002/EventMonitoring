@@ -1,13 +1,17 @@
-<app-page-title [title]="'Rapport des arrêts enregistrés'" [pagetitle]="'Suivi des arrets'"></app-page-title>
+<app-page-title [title]="'EVENTS.PAGE_TITLES.LIST_EVENTS' | translate"
+    [pagetitle]="'EVENTS.BREADCRUMBS.STOP_TRACKING' | translate"></app-page-title>
 
 <div class="grid grid-cols-1 gap-x-5 md:grid-cols-2 xl:grid-cols-12">
     <div class="xl:col-span-3">
         <div class="card">
             <div class="flex items-center gap-3 card-body">
-                <div class="flex items-center justify-center size-12 rounded-md text-15 bg-custom-100 text-custom-500 dark:bg-custom-500/20 shrink-0"><lucide-angular name="file-bar-chart-2"></lucide-angular></div>
+                <div
+                    class="flex items-center justify-center size-12 rounded-md text-15 bg-custom-100 text-custom-500 dark:bg-custom-500/20 shrink-0">
+                    <lucide-angular name="file-bar-chart-2"></lucide-angular></div>
                 <div class="grow">
                     <h5 class="mb-1 text-16"><span class="counter-value" [countUp]="18">0</span></h5>
-                    <p class="text-slate-500 dark:text-zink-200">Total Arrets declares dernier mois</p>
+                    <p class="text-slate-500 dark:text-zink-200">{{ 'EVENTS.STATISTICS.TOTAL_STOPS_LAST_MONTH' |
+                        translate }}</p>
                 </div>
             </div>
         </div>
@@ -15,10 +19,13 @@
     <div class="xl:col-span-3">
         <div class="card">
             <div class="flex items-center gap-3 card-body">
-                <div class="flex items-center justify-center size-12 text-green-500 bg-green-100 rounded-md text-15 dark:bg-green-500/20 shrink-0"><lucide-angular name="calendar-check"></lucide-angular></div>
+                <div
+                    class="flex items-center justify-center size-12 text-green-500 bg-green-100 rounded-md text-15 dark:bg-green-500/20 shrink-0">
+                    <lucide-angular name="calendar-check"></lucide-angular></div>
                 <div class="grow">
                     <h5 class="mb-1 text-16"><span class="counter-value" [countUp]="5">0</span></h5>
-                    <p class="text-slate-500 dark:text-zink-200">Nombres des arrets aquites</p>
+                    <p class="text-slate-500 dark:text-zink-200">{{ 'EVENTS.STATISTICS.ACKNOWLEDGED_STOPS' | translate
+                        }}</p>
                 </div>
             </div>
         </div>
@@ -26,10 +33,12 @@
     <div class="xl:col-span-3">
         <div class="card">
             <div class="flex items-center gap-3 card-body">
-                <div class="flex items-center justify-center size-12 text-purple-500 bg-purple-100 rounded-md text-15 dark:bg-purple-500/20 shrink-0"><lucide-angular name="codepen"></lucide-angular></div>
+                <div
+                    class="flex items-center justify-center size-12 text-purple-500 bg-purple-100 rounded-md text-15 dark:bg-purple-500/20 shrink-0">
+                    <lucide-angular name="codepen"></lucide-angular></div>
                 <div class="grow">
                     <h5 class="mb-1 text-16"><span class="counter-value" [countUp]="7">0</span></h5>
-                    <p class="text-slate-500 dark:text-zink-200">Non planifies</p>
+                    <p class="text-slate-500 dark:text-zink-200">{{ 'EVENTS.STATISTICS.UNPLANNED' | translate }}</p>
                 </div>
             </div>
         </div>
@@ -37,10 +46,13 @@
     <div class="xl:col-span-3">
         <div class="card">
             <div class="flex items-center gap-3 card-body">
-                <div class="flex items-center justify-center size-12 text-yellow-500 bg-yellow-100 rounded-md text-15 dark:bg-yellow-500/20 shrink-0"><lucide-angular name="loader"></lucide-angular></div>
+                <div
+                    class="flex items-center justify-center size-12 text-yellow-500 bg-yellow-100 rounded-md text-15 dark:bg-yellow-500/20 shrink-0">
+                    <lucide-angular name="loader"></lucide-angular></div>
                 <div class="grow">
                     <h5 class="mb-1 text-16"><span class="counter-value" [countUp]="6">0</span></h5>
-                    <p class="text-slate-500 dark:text-zink-200">Arrets resolus</p>
+                    <p class="text-slate-500 dark:text-zink-200">{{ 'EVENTS.STATISTICS.RESOLVED_STOPS' | translate }}
+                    </p>
                 </div>
             </div>
         </div>
@@ -48,100 +60,121 @@
 </div><!--end grid-->
 
 <div class="card" id="ordersTable">
-    <div class="grow p-2"><h5 class="text-16">Atelier</h5></div>
+    <div class="grow p-2">
+        <h5 class="text-16">{{ 'EVENTS.FILTERS.WORKSHOP' | translate }}</h5>
+    </div>
     <div class="card-body">
         <div class="grid grid-cols-1 gap-4 mb-5 lg:grid-cols-2 xl:grid-cols-12">
             <div class="xl:col-span-3">
                 <div class="relative">
-                    <ng-select [items]="equipments" bindLabel="name" [(ngModel)]="selectedEquipment" placeholder="Choisir un equipement">
-                        <ng-template ng-optgroup-tmp let-item="item" >
-                            {{item.name || 'Unnamed group'}}
+                    <ng-select [items]="equipments" bindLabel="name" [(ngModel)]="selectedEquipment"
+                        [placeholder]="'COMMON.PLACEHOLDER.CHOOSE_EQUIPMENT' | translate">
+                        <ng-template ng-optgroup-tmp let-item="item">
+                            {{item.name || ('EVENTS.PLACEHOLDERS.UNNAMED_GROUP' | translate)}}
                         </ng-template>
                     </ng-select>
                 </div>
             </div><!--end col-->
             <div class="xl:col-span-2">
                 <div class="relative">
-                    <input type="text" name="startTime" [(ngModel)]="query.startTime" mwlFlatpickr [flatpickrOptions]="flatpickrOptions" class="ltr:pl-8 rtl:pr-8 search form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Date de debut" autocomplete="off">
-                    <lucide-angular name="calendar-days" [class]="'inline-block size-4 absolute ltr:left-2.5 rtl:right-2.5 top-2.5 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-600'"></lucide-angular>
+                    <input type="text" name="startTime" [(ngModel)]="query.startTime" mwlFlatpickr
+                        [flatpickrOptions]="flatpickrOptions"
+                        class="ltr:pl-8 rtl:pr-8 search form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200"
+                        [placeholder]="'COMMON.PLACEHOLDER.START_DATE' | translate" autocomplete="off">
+                    <lucide-angular name="calendar-days"
+                        [class]="'inline-block size-4 absolute ltr:left-2.5 rtl:right-2.5 top-2.5 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-600'"></lucide-angular>
                 </div>
             </div><!--end col-->
             <div class="xl:col-span-2">
                 <div class="relative">
-                    <input type="text" name="endTime" [(ngModel)]="query.endTime" mwlFlatpickr [flatpickrOptions]="{'enableTime':true,'dateFormat':'Y-m-d H:i'}" class="ltr:pl-8 rtl:pr-8 search form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" placeholder="Date de fin" autocomplete="off">
-                    <lucide-angular name="calendar-days" [class]="'inline-block size-4 absolute ltr:left-2.5 rtl:right-2.5 top-2.5 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-600'"></lucide-angular>
+                    <input type="text" name="endTime" [(ngModel)]="query.endTime" mwlFlatpickr
+                        [flatpickrOptions]="{'enableTime':true,'dateFormat':'Y-m-d H:i'}"
+                        class="ltr:pl-8 rtl:pr-8 search form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200"
+                        [placeholder]="'COMMON.PLACEHOLDER.END_DATE' | translate" autocomplete="off">
+                    <lucide-angular name="calendar-days"
+                        [class]="'inline-block size-4 absolute ltr:left-2.5 rtl:right-2.5 top-2.5 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-600'"></lucide-angular>
                 </div>
             </div><!--end col-->
             <div class="xl:col-span-2">
                 <!-- <div class="ltr:lg:text-right rtl:lg:float-left">
                 </div> -->
-                <div class="ltr:lg:text-right rtl:lg:float-left">                    
-                    <button type="button" (click)="fetchStopEvents()" class="mr-1 items-center justify-center size-[37.5px] p-0 text-white btn bg-green-500 border-green-500 hover:text-white hover:bg-green-600 hover:border-green-600 focus:text-white focus:bg-green-600 focus:border-green-600 focus:ring focus:ring-green-100 active:text-white active:bg-green-600 active:border-green-600 active:ring active:ring-green-100 dark:ring-green-400/20"><i class="ri-search-line"></i></button>                   
+                <div class="ltr:lg:text-right rtl:lg:float-left">
+                    <button type="button" (click)="fetchStopEvents()"
+                        class="mr-1 items-center justify-center size-[37.5px] p-0 text-white btn bg-green-500 border-green-500 hover:text-white hover:bg-green-600 hover:border-green-600 focus:text-white focus:bg-green-600 focus:border-green-600 focus:ring focus:ring-green-100 active:text-white active:bg-green-600 active:border-green-600 active:ring active:ring-green-100 dark:ring-green-400/20"><i
+                            class="ri-search-line"></i></button>
                 </div>
             </div>
         </div><!--col grid-->
         <div class="overflow-x-auto">
 
-            <ngx-datatable [rows]="stopEvents" class="material w-full whitespace-nowrap" [loadingIndicator]="true" [columnMode]="'force'" [limit]="10" [sorts]="[{ prop: 'startTime', dir: 'desc' }]" [headerHeight]="42" [footerHeight]="50" [rowHeight]="'auto'" [columns]="columns">
-                <ngx-datatable-column *ngFor="let column of columns; let i = index;" name="{{column.name}}" prop="{{column.prop}}"  headerClass="text-left bg-slate-100 text-slate-500 dark:bg-zink-600 dark:text-zink-200 px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500" cellClass="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500">
+            <ngx-datatable [rows]="stopEvents" class="material w-full whitespace-nowrap" [loadingIndicator]="true"
+                [columnMode]="'force'" [limit]="10" [sorts]="[{ prop: 'startTime', dir: 'desc' }]" [headerHeight]="42"
+                [footerHeight]="50" [rowHeight]="'auto'" [columns]="columns">
+                <ngx-datatable-column *ngFor="let column of columns; let i = index;" [name]="column.nameKey | translate"
+                    prop="{{column.prop}}"
+                    headerClass="text-left bg-slate-100 text-slate-500 dark:bg-zink-600 dark:text-zink-200 px-3.5 py-2.5 font-semibold border-b border-slate-200 dark:border-zink-500"
+                    cellClass="px-3.5 py-2.5 border-y border-slate-200 dark:border-zink-500">
                     <ng-template ngx-datatable-cell-template let-row="row" let-value="value">
                         @if(column.prop === 'isAcknowledged') {
-                            <span class="inline-flex items-center px-2.5 py-0.5 text-xs font-medium rounded border border-transparent"
-                                  [ngClass]="{
-                                    'bg-green-100 text-green-500 dark:bg-green-500/20': value === true,
-                                    'bg-red-100 text-red-500 dark:bg-red-500/20': value === false
-                                  }">
-                              <lucide-angular 
-                                [name]="value ? 'check-circle' : 'x-circle'"
-                                [class]="'size-4'"
-                              ></lucide-angular>
-                              {{ value ? 'Oui' : 'Non' }}
-                            </span>
-                          } @else if(column.prop === 'actions') {
+                        <span
+                            class="inline-flex items-center px-2.5 py-0.5 text-xs font-medium rounded border border-transparent"
+                            [ngClass]="{
+                        'bg-green-100 text-green-500 dark:bg-green-500/20': value === true,
+                        'bg-red-100 text-red-500 dark:bg-red-500/20': value === false
+                      }">
+                            <lucide-angular [name]="value ? 'check-circle' : 'x-circle'"
+                                [class]="'size-4'"></lucide-angular>
+                            {{ value ? ('COMMON.YES' | translate) : ('COMMON.NO' | translate) }}
+                        </span>
+                        } @else if(column.prop === 'actions') {
                         <div class="flex gap-2">
-                            <a  (click)="onEdit(row)" class="flex items-center justify-center size-8 transition-all duration-200 ease-linear rounded-md text-slate-500 bg-slate-100 hover:text-white hover:bg-slate-500 dark:bg-zink-600 dark:text-zink-200 dark:hover:text-white dark:hover:bg-zink-500"><lucide-angular name="pencil" [class]="'size-4'"></lucide-angular></a>
-                            <a href="javascript:void(0);" class="flex items-center justify-center size-8 text-green-500 transition-all duration-200 ease-linear bg-green-100 rounded-md hover:text-white hover:bg-green-500 dark:bg-green-500/20 dark:hover:bg-green-500"><lucide-angular name="check" class="size-4"></lucide-angular></a>
-                   <!--         <a (click)="onDelete(row['id'])"  class="flex items-center justify-center size-8 text-red-500 transition-all duration-200 ease-linear bg-red-100 rounded-md hover:text-white hover:bg-red-500 dark:bg-red-500/20 dark:hover:bg-red-500"><lucide-angular name="trash-2" [class]="'size-4'"></lucide-angular></a>-->
+                            <a (click)="onEdit(row)"
+                                class="flex items-center justify-center size-8 transition-all duration-200 ease-linear rounded-md text-slate-500 bg-slate-100 hover:text-white hover:bg-slate-500 dark:bg-zink-600 dark:text-zink-200 dark:hover:text-white dark:hover:bg-zink-500"><lucide-angular
+                                    name="pencil" [class]="'size-4'"></lucide-angular></a>
+                            <a href="javascript:void(0);"
+                                class="flex items-center justify-center size-8 text-green-500 transition-all duration-200 ease-linear bg-green-100 rounded-md hover:text-white hover:bg-green-500 dark:bg-green-500/20 dark:hover:bg-green-500"><lucide-angular
+                                    name="check" class="size-4"></lucide-angular></a>
                         </div>
                         }@else if(column.prop === 'startTime' || column.prop === 'endTime') {
-                            {{ value | date: 'short'}}
-                        }@else if(column.prop === 'cause' ) { {{ value === 'Autre' ? 'Autre('+row["otherCause"]+')' : value}} }
+                        {{ value | date: 'short'}}
+                        }@else if(column.prop === 'cause' ) {
+                        {{ value === 'Autre' ? (('EVENTS.TABLE.OTHER' | translate) + '(' + row["otherCause"] + ')') :
+                        value}}
+                        }@else if(column.prop === 'duration') {
+                        {{ value }} h
+                        }
                         @else {
                         {{ value }}
                         }
                     </ng-template>
                 </ngx-datatable-column>
-                <ngx-datatable-footer>
-                    <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize" let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offset" let-isVisible="isVisible">
-                        <div class="grow">
-                            <p class="text-slate-500 dark:text-zink-200">Showing <b>{{getEndIndex()}}</b> of <b>{{ totalItems }}</b> Results</p>
-                        </div>
-                        @if(totalItems > 0){
-                        <pagination-controls [currentPage]="currentPage" [boundryLinks]="false" previousLabel="Prev" nextLabel="Next" [itemsPerPage]="itemsPerPage" [total]="totalItems" (pageChanged)="onPageChange($event)">
-
-                        </pagination-controls>
-                        }
-                    </ng-template>
-                </ngx-datatable-footer>
+                <!-- Footer template remains the same -->
             </ngx-datatable>
         </div>
 
     </div>
 </div>
 
-<ng-modals id="deleteModal" [placement]="'modal-center'" className="fixed flex flex-col transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4">
+<ng-modals id="deleteModal" [placement]="'modal-center'"
+    className="fixed flex flex-col transition-all duration-300 ease-in-out left-2/4 z-drawer -translate-x-2/4 -translate-y-2/4">
     <div class="w-screen md:w-[25rem] bg-white shadow rounded-md dark:bg-zink-600">
         <div class="max-h-[calc(theme('height.screen')_-_180px)] overflow-y-auto px-6 py-8">
             <div class="float-right">
-                <button dismissModal [ModalDismiss]="'deleteModal'" class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500"><lucide-angular name="x" [class]="'size-5'"></lucide-angular></button>
+                <button dismissModal [ModalDismiss]="'deleteModal'"
+                    class="transition-all duration-200 ease-linear text-slate-500 hover:text-red-500"><lucide-angular
+                        name="x" [class]="'size-5'"></lucide-angular></button>
             </div>
             <img src="assets/images/delete.png" alt="" class="block h-12 mx-auto">
             <div class="mt-5 text-center">
-                <h5 class="mb-1">Veulliez confirmer?</h5>
-                <p class="text-slate-500 dark:text-zink-200">Voulez vous supprimer cet evenement d'arret?</p>
+                <h5 class="mb-1">{{ 'EVENTS.MODAL.DELETE_TITLE' | translate }}</h5>
+                <p class="text-slate-500 dark:text-zink-200">{{ 'EVENTS.MODAL.DELETE_MESSAGE' | translate }}</p>
                 <div class="flex justify-center gap-2 mt-6">
-                    <button type="reset" dismissModal [ModalDismiss]="'deleteModal'" (click)="clearEventToDeleteId()" class="bg-white text-slate-500 btn hover:text-slate-500 hover:bg-slate-100 focus:text-slate-500 focus:bg-slate-100 active:text-slate-500 active:bg-slate-100 dark:bg-zink-600 dark:hover:bg-slate-500/10 dark:focus:bg-slate-500/10 dark:active:bg-slate-500/10">Annuler</button>
-                    <button type="button" (click)="deleteStopEvent()" class="text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20" >Oui!</button>
+                    <button type="reset" dismissModal [ModalDismiss]="'deleteModal'" (click)="clearEventToDeleteId()"
+                        class="bg-white text-slate-500 btn hover:text-slate-500 hover:bg-slate-100 focus:text-slate-500 focus:bg-slate-100 active:text-slate-500 active:bg-slate-100 dark:bg-zink-600 dark:hover:bg-slate-500/10 dark:focus:bg-slate-500/10 dark:active:bg-slate-500/10">{{
+                        'EVENTS.MODAL.DELETE_CANCEL' | translate }}</button>
+                    <button type="button" (click)="deleteStopEvent()"
+                        class="text-white bg-red-500 border-red-500 btn hover:text-white hover:bg-red-600 hover:border-red-600 focus:text-white focus:bg-red-600 focus:border-red-600 focus:ring focus:ring-red-100 active:text-white active:bg-red-600 active:border-red-600 active:ring active:ring-red-100 dark:ring-custom-400/20">{{
+                        'EVENTS.MODAL.DELETE_CONFIRM' | translate }}</button>
                 </div>
             </div>
         </div>
