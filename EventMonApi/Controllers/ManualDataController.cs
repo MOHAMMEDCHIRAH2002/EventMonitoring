@@ -110,15 +110,39 @@ namespace EventMonApi.Controllers
 
         [HttpPost]
         [Route("api/entries", Name = "SaveEntries")]
-        public IHttpActionResult SaveEntries([FromBody] EntryDataValues entries) {
-        
+        public IHttpActionResult SaveEntries([FromBody] EntryDataValues entries)
+        {
+
             try
             {
                 var attributes = afData.GetAFAttributesMap(entries.Query, AFDB);
                 var filteredvalues = entries.Values.Where(x => x.IsSet);
                 if (filteredvalues.Any())
                 {
-                    var afvalues = afData.CreateAFValues(attributes, filteredvalues, new AFTime(entries.TimeStamp));
+                    string hour = "00:00:00";
+                    if (entries.Query.Contains("Données Journallières"))
+                    {
+                        hour = afData.GetAFHourValue("Heure-Saisie-Jour", AFDB);
+                    }
+                    else if (entries.Query.Contains("Données Mensuelles"))
+                    {
+                        hour = afData.GetAFHourValue("Heure-Saisie-Mois", AFDB);
+                    }
+                    string fullDateTime = $"{entries.TimeStamp} {hour}";
+
+                    //  Validation date
+                    DateTime parsedDate;
+                    if (!DateTime.TryParse(fullDateTime, out parsedDate))
+                    {
+                        return Content(HttpStatusCode.BadRequest, ServiceResult<string>.Failure("Format de date invalide."));
+                    }
+
+                    if (parsedDate > DateTime.Now)
+                    {
+                        return Content(HttpStatusCode.BadRequest, ServiceResult<string>.Failure("La date de saisie ne peut pas être dans le futur."));
+                    }
+
+                    var afvalues = afData.CreateAFValues(attributes, filteredvalues, new AFTime(fullDateTime));
                     var storingResult = afData.StoreValues(afvalues);
 
                     return Ok(ServiceResult<bool>.Success(storingResult));
@@ -132,6 +156,6 @@ namespace EventMonApi.Controllers
             }
         }
 
-        
+
     }
 }

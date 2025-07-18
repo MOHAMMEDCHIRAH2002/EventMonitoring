@@ -21,7 +21,7 @@
             <div class="xl:col-span-2">
                 <div class="relative">
                     <input type="text" name="startTime" [(ngModel)]="dataEntries.timeStamp" mwlFlatpickr
-                        [flatpickrOptions]="{'enableTime':true}"
+                        [flatpickrOptions]="{ enableTime: false, dateFormat: 'Y-m-d',maxDate: 'today'}"
                         class="ltr:pl-8 rtl:pr-8 search form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200"
                         placeholder="Date de debut" autocomplete="off">
                     <lucide-angular name="calendar-days"
@@ -34,7 +34,8 @@
                     </div> -->
                 <div class="ltr:lg:text-right rtl:lg:float-left">
 
-                    <button type="button"
+                    <button type="button" [disabled]="!selectedShape || !selectedShape.name"
+                        (click)="onDataShapeChange(selectedShape)"
                         class="mr-1 items-center justify-center size-[37.5px] p-0 text-white btn bg-green-500 border-green-500 hover:text-white hover:bg-green-600 hover:border-green-600 focus:text-white focus:bg-green-600 focus:border-green-600 focus:ring focus:ring-green-100 active:text-white active:bg-green-600 active:border-green-600 active:ring active:ring-green-100 dark:ring-green-400/20"><i
                             class="ri-search-line"></i></button>
 
@@ -52,7 +53,7 @@
         <h5 class="text-16 text-blue-700 dark:text-blue-300 font-semibold">{{ 'MANUAL_DATA.SECTIONS.DAILY_DATA' | translate }}</h5>
     </div>
     <div class="card-body">
-        <form action="javascript:void(0);">
+        <form #dailyForm="ngForm" (ngSubmit)="saveEntries()" novalidate>
             <div class="grid grid-cols-subgrid gap-5 md:grid-cols-2 xl:grid-cols-12">
 
                 @for (itemValue of dataEntries.values; track itemValue.id) {
@@ -67,8 +68,8 @@
                             @if(itemValue.type === 'AFEnumerationValue'){
                             <ng-select [items]="dataEntries.enumSets[itemValue.enumKey]" bindLabel="name"
                                 bindValue="name" (ngModelChange)="onValueChange($event, itemValue)"
-                                [(ngModel)]="itemValue.value" id="{{itemValue.id}}" name="{{itemValue.id}}" 
-                                class="form-input border-2 rounded-md"
+                                [(ngModel)]="itemValue.value" id="{{itemValue.id}}" name="{{itemValue.id}}" required
+                                [compareWith]="compareEnum" #enumInput="ngModel" class="form-input border-2 rounded-md"
                                 [ngClass]="{
                                    'border-orange-400 bg-orange-50 dark:bg-orange-900/20': !itemValue.isSet,
                                    'border-green-400 bg-green-50 dark:bg-green-900/20': itemValue.isSet
@@ -77,14 +78,21 @@
                                     {{item.name || 'Unnamed group'}}
                                 </ng-template>
                             </ng-select>
+                            <div *ngIf="(enumInput.touched || enumInput.dirty) && isInvalidEnumValue(itemValue.value)"
+                                class="text-red-600 text-sm mt-1">
+                                Veuillez choisir une valeur correcte (autre que "None" ou "Aucun").
+                            </div>
                             }
                             @else {
-                            <input type="text" id="{{itemValue.id}}" name="{{itemValue.id}}"
-                                [(ngModel)]="itemValue.value" [ngClass]="{
+                            <input type="text" id="{{itemValue.id}}" name="{{itemValue.id}}" required
+                                #textInput="ngModel" [(ngModel)]="itemValue.value" [ngClass]="{
                                   'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200': true,
                                   'border-orange-400 bg-orange-50 dark:bg-orange-900/20': !itemValue.isSet,
                                   'border-green-400 bg-green-50 dark:bg-green-900/20': itemValue.isSet
-                                }" placeholder="{{'COMMON.PLACEHOLDER.ENTER_VALUE' | translate}}" (ngModelChange)="onValueChange($event, itemValue)">
+}" placeholder="{{'COMMON.PLACEHOLDER.ENTER_VALUE' | translate}}" (ngModelChange)="onValueChange($event, itemValue)">
+                            <div *ngIf="textInput.invalid && textInput.touched" class="text-red-600">
+                                Ce champ est requis .
+                            </div>
                             }
 
                         </div>
@@ -97,8 +105,8 @@
             <!--end grid-->
             <div class="lg:grid-cols-2 xl:grid-cols-12 gap-2 mt-4">
                 <button type="reset"
-                    class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-700 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">{{ 'COMMON.RESET' | translate }}</button>
-                <button type="button" (click)="saveEntries()"
+class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-700 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">{{ 'COMMON.RESET' | translate }}</button>
+                <button type="submit" [disabled]="!dailyForm.valid || hasInvalidEnumValues(dataEntries.values)"
                     class="text-white btn bg-blue-500 border-blue-500 hover:text-white hover:bg-blue-600 hover:border-blue-600 focus:text-white focus:bg-blue-600 focus:border-blue-600 focus:ring focus:ring-blue-100 active:text-white active:bg-blue-600 active:border-blue-600 active:ring active:ring-blue-100 dark:ring-blue-400/20">
 					{{ 'MANUAL_DATA.BUTTONS.SAVE_DAILY_DATA' | translate }}</button>
             </div>
@@ -113,7 +121,7 @@
         <h5 class="text-16 text-green-700 dark:text-green-300 font-semibold">{{ 'MANUAL_DATA.SECTIONS.MONTHLY_DATA' | translate }}</h5>
     </div>
     <div class="card-body">
-        <form action="javascript:void(0);">
+        <form #monthlyForm="ngForm" (ngSubmit)="saveMonthlyEntries()" novalidate>
             <div class="grid grid-cols-subgrid gap-5 md:grid-cols-2 xl:grid-cols-12">
 
                 @for (itemValue of dataEntriesMonthly.values; track itemValue.id) {
@@ -126,27 +134,36 @@
                         </div>
                         <div class="md:w-2/5">
                             @if(itemValue.type === 'AFEnumerationValue'){
-                            <ng-select [items]="dataEntriesMonthly.enumSets[itemValue.enumKey]" bindLabel="name"
-                                bindValue="name" (ngModelChange)="onValueChange($event, itemValue)"
-                                [(ngModel)]="itemValue.value" id="monthly_{{itemValue.id}}"
-                                name="monthly_{{itemValue.id}}" 
-                                class="form-input border-2 rounded-md"
-                                [ngClass]="{
-                                   'border-orange-400 bg-orange-50 dark:bg-orange-900/20': !itemValue.isSet,
-                                   'border-green-400 bg-green-50 dark:bg-green-900/20': itemValue.isSet
-                                 }" placeholder="Select a value">
+                            <ng-select [items]="dataEntries.enumSets[itemValue.enumKey]" bindLabel="name"
+                                bindValue="name" [(ngModel)]="itemValue.value"
+                                (ngModelChange)="onValueChange($event, itemValue)" id="{{ itemValue.id }}"
+                                name="{{ itemValue.id }}" required [compareWith]="compareEnum" #enumInput="ngModel"
+                                class="form-input border-2 rounded-md" [ngClass]="{
+    'border-orange-400 bg-orange-50 dark:bg-orange-900/20': !itemValue.isSet || isInvalidEnumValue(itemValue.value),
+    'border-green-400 bg-green-50 dark:bg-green-900/20': itemValue.isSet && !isInvalidEnumValue(itemValue.value)
+  }" placeholder="Select a value">
                                 <ng-template ng-optgroup-tmp let-item="item">
-                                    {{item.name || 'Unnamed group'}}
+                                    {{ item.name || 'Unnamed group' }}
                                 </ng-template>
                             </ng-select>
+
+                            <!-- Affiche une erreur si valeur non valide -->
+                            <div *ngIf="(enumInput.touched || enumInput.dirty) && isInvalidEnumValue(itemValue.value)"
+                                class="text-red-600">
+                                Veuillez choisir une valeur correcte (autre que "None" ou "Aucun").
+                            </div>
+
                             }
                             @else {
-                            <input type="text" id="monthly_{{itemValue.id}}" name="monthly_{{itemValue.id}}"
-                                [(ngModel)]="itemValue.value" [ngClass]="{
+                            <input type="text" id="monthly_{{itemValue.id}}" name="monthly_{{itemValue.id}}" required
+                                #textInput="ngModel" [(ngModel)]="itemValue.value" [ngClass]="{
                                   'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200': true,
                                   'border-orange-400 bg-orange-50 dark:bg-orange-900/20': !itemValue.isSet,
                                   'border-green-400 bg-green-50 dark:bg-green-900/20': itemValue.isSet
                                 }" placeholder="Enter your value" (ngModelChange)="onValueChange($event, itemValue)">
+                            <div *ngIf="textInput.invalid && textInput.touched" class="text-red-600">
+                                Ce champ est requis .
+                            </div>
                             }
 
                         </div>
@@ -159,8 +176,8 @@
             <!--end grid-->
             <div class="lg:grid-cols-2 xl:grid-cols-12 gap-2 mt-4">
                 <button type="reset"
-                    class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-700 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">{{ 'COMMON.RESET' | translate }}</button>
-                <button type="button" (click)="saveMonthlyEntries()"
+class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-700 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">{{ 'COMMON.RESET' | translate }}</button>
+                <button type="submit" [disabled]="!monthlyForm.valid"
                     class="text-white btn bg-green-500 border-green-500 hover:text-white hover:bg-green-600 hover:border-green-600 focus:text-white focus:bg-green-600 focus:border-green-600 focus:ring focus:ring-green-100 active:text-white active:bg-green-600 active:border-green-600 active:ring active:ring-green-100 dark:ring-green-400/20">
 					{{ 'MANUAL_DATA.BUTTONS.SAVE_MONTHLY_DATA' | translate }}</button>
             </div>

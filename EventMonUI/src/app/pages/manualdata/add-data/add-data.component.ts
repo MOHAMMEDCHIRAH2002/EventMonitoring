@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component,ViewChild } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { DataEntryValues, ManualDataShape } from '../../../store/ManualData/manual-data.model';
 import { ManualDataService } from '../../../core/services/eventmonapi/manual-data.service';
@@ -11,7 +11,9 @@ import { CommonModule } from '@angular/common';
 import { ResponseResolver } from '../../../core/services/api.service';
 import { ListDataComponent } from "../list-data/list-data.component";
 import { DataSeries } from '../../../store/Dashboard/dashboard.model';
+
 import { TranslateModule } from '@ngx-translate/core';
+
 
 @Component({
   selector: 'app-add-data',
@@ -22,48 +24,58 @@ import { TranslateModule } from '@ngx-translate/core';
 })
 export class AddDataComponent {
 
+  @ViewChild('dailyForm') dailyFormRef!: NgForm;
+  @ViewChild('monthlyForm') monthlyFormRef!: NgForm;
+
+
   dataEntries: DataEntryValues = new DataEntryValues();
   dataEntriesMonthly: DataEntryValues = new DataEntryValues();
   dataShapes: ManualDataShape[] = [];
   selectedShape: ManualDataShape = new ManualDataShape();
-  LastValues: DataSeries[] =  [];
-  hasDaily: boolean =  false;
-  hasMonthly: boolean =  false;
+  LastValues: DataSeries[] = [];
+  hasDaily: boolean = false;
+  hasMonthly: boolean = false;
   constructor(private apiService: ManualDataService, private apiResolver: ResponseResolver) { }
   ngOnInit(): void {
     this.getManualDataShapes();
+
+    
+  // Initialiser la date par défaut à hier
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  this.dataEntries.timeStamp = yesterday.toISOString().split('T')[0]; // format YYYY-MM-DD
   }
 
 
   async getManualDataShapes() {
     const query$ = this.apiService.getManualDataShapes("Category:'DataEntry'");
-    const data = await this.apiResolver.Process(query$);  
+    const data = await this.apiResolver.Process(query$);
     this.dataShapes = data;
-    
+
   }
 
 
   async saveEntries() {
- 
+
     const query$ = this.apiService.saveEntries(this.dataEntries);
-    const data = await this.apiResolver.Process(query$);  
-    
-    let query = `Element:{Name:'${this.selectedShape.name}'}`;
+    const data = await this.apiResolver.Process(query$);
+
+    let query = `Element:{Name:'${this.selectedShape.name}'} Category:'Données Journallières'`;
     this.LastValues = [];
     const query2$ = this.apiService.getLastEntries(query);
-    this.LastValues = await this.apiResolver.Process(query2$);  
+    this.LastValues = await this.apiResolver.Process(query2$);
   }
 
 
   async saveMonthlyEntries() {
- 
+
     const query$ = this.apiService.saveEntries(this.dataEntriesMonthly);
-    const data = await this.apiResolver.Process(query$);  
-    
-    let query = `Element:{Name:'${this.selectedShape.name}'}`;
+    const data = await this.apiResolver.Process(query$);
+
+    let query = `Element:{Name:'${this.selectedShape.name}'} Category:'Données Journallières'`;
     this.LastValues = [];
     const query2$ = this.apiService.getLastEntries(query);
-    this.LastValues = await this.apiResolver.Process(query2$);  
+    this.LastValues = await this.apiResolver.Process(query2$);
   }
 
   async onDataShapeChange($event: any) {
@@ -75,7 +87,13 @@ export class AddDataComponent {
     const query$ = this.apiService.getEntries(query);
     this.dataEntries = await this.apiResolver.Process(query$);
     this.hasDaily = this.dataEntries.values.length > 0;
-    
+
+     if (!this.dataEntries.timeStamp || this.dataEntries.timeStamp.trim() === '') {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    this.dataEntries.timeStamp = yesterday.toISOString().split('T')[0];
+  }
+
     // Initialize enumeration values to 'None' if empty
     if (this.dataEntries.values) {
       this.dataEntries.values.forEach(item => {
@@ -85,7 +103,7 @@ export class AddDataComponent {
         }
       });
     }
-    
+
     let queryMonthly = `Element:{Name:'${this.selectedShape.name}'} Category:'Données Mensuelles'`;
     //const entriesQueryMonthly$ = this.apiService.getEntries(query);
     const queryMonthly$ = this.apiService.getEntries(queryMonthly);
@@ -104,17 +122,24 @@ export class AddDataComponent {
 
     this.LastValues = [];
     const query2$ = this.apiService.getLastEntries(query);
-    this.LastValues = await this.apiResolver.Process(query2$);  
-    
-    
-    
+    this.LastValues = await this.apiResolver.Process(query2$);
+
+    setTimeout(() => {
+      if (this.dailyFormRef) {
+        this.dailyFormRef.resetForm(this.dataEntries);
+      }
+      
+    }, 0);
+
+
+
   }
 
 
   async onValueChange(newValue: any, item: any) {
-   
+
     item.value = newValue;
-    
+
     // Handle validation for both enumeration and text inputs
     if (item.type === 'AFEnumerationValue') {
       // For enumeration values, check if 'None' is selected or if value is empty
@@ -135,4 +160,24 @@ export class AddDataComponent {
       }
     }
   }
+
+  compareEnum = (a: any, b: any) => {
+    return a === b;
+  }
+
+
+  isInvalidEnumValue(value: string): boolean {
+    const forbidden = ['None', 'Aucun', '', null, undefined];
+    return forbidden.includes((value || '').toString().trim());
+  }
+
+  hasInvalidEnumValues(values: any[]): boolean {
+    return values.some(item =>
+      item.type === 'AFEnumerationValue' &&
+      this.isInvalidEnumValue(item.value)
+    );
+  }
+  
+
+
 }

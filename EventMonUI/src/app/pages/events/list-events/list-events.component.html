@@ -77,22 +77,16 @@
             </div><!--end col-->
             <div class="xl:col-span-2">
                 <div class="relative">
-                    <input type="text" name="startTime" [(ngModel)]="query.startTime" mwlFlatpickr
-                        [flatpickrOptions]="flatpickrOptions"
-                        class="ltr:pl-8 rtl:pr-8 search form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200"
-                        [placeholder]="'COMMON.PLACEHOLDER.START_DATE' | translate" autocomplete="off">
-                    <lucide-angular name="calendar-days"
-                        [class]="'inline-block size-4 absolute ltr:left-2.5 rtl:right-2.5 top-2.5 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-600'"></lucide-angular>
+<input #startInput type="text" name="startTime" [(ngModel)]="query.startTime" (blur)="onBlurStartInput()"
+(input)="onInputChange($event, 'startTime')"  class="ltr:pl-8 rtl:pr-8 search form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" [placeholder]="'COMMON.PLACEHOLDER.START_DATE' | translate" autocomplete="off">
+<lucide-angular type="button" name="calendar-days" [class]="'inline-block size-4 absolute ltr:left-2.5 rtl:right-2.5 top-2.5 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-600'" (click)="openCalendar('startTime')"></lucide-angular>
                 </div>
             </div><!--end col-->
             <div class="xl:col-span-2">
                 <div class="relative">
-                    <input type="text" name="endTime" [(ngModel)]="query.endTime" mwlFlatpickr
-                        [flatpickrOptions]="{'enableTime':true,'dateFormat':'Y-m-d H:i'}"
-                        class="ltr:pl-8 rtl:pr-8 search form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200"
-                        [placeholder]="'COMMON.PLACEHOLDER.END_DATE' | translate" autocomplete="off">
-                    <lucide-angular name="calendar-days"
-                        [class]="'inline-block size-4 absolute ltr:left-2.5 rtl:right-2.5 top-2.5 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-600'"></lucide-angular>
+<input #endInput type="text" name="endTime" [(ngModel)]="query.endTime" (blur)="onBlurEndInput()"
+(input)="onInputChange($event, 'endTime')" class="ltr:pl-8 rtl:pr-8 search form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200" [placeholder]="'COMMON.PLACEHOLDER.END_DATE' | translate" autocomplete="off">
+<lucide-angular type="button" name="calendar-days" [class]="'inline-block size-4 absolute ltr:left-2.5 rtl:right-2.5 top-2.5 text-slate-500 dark:text-zink-200 fill-slate-100 dark:fill-zink-600'" (click)="openCalendar('endTime')"></lucide-angular>
                 </div>
             </div><!--end col-->
             <div class="xl:col-span-2">
@@ -136,19 +130,27 @@
                                     name="check" class="size-4"></lucide-angular></a>
                         </div>
                         }@else if(column.prop === 'startTime' || column.prop === 'endTime') {
-                        {{ value | date: 'short'}}
-                        }@else if(column.prop === 'cause' ) {
-                        {{ value === 'Autre' ? (('EVENTS.TABLE.OTHER' | translate) + '(' + row["otherCause"] + ')') :
-                        value}}
-                        }@else if(column.prop === 'duration') {
-                        {{ value }} h
+{{ value | date: 'short'}}
+                        }@else if(column.prop === 'cause' ) { {{ value === 'Autre' ? (('EVENTS.TABLE.OTHER' | translate) + '(' + row["otherCause"] + ')') : value}} }
+                        @else if(column.prop === 'duration') {
+                            {{ formatDuration(value) }}
                         }
                         @else {
                         {{ value }}
                         }
                     </ng-template>
                 </ngx-datatable-column>
-                <!-- Footer template remains the same -->
+<ngx-datatable-footer>
+    <ng-template ngx-datatable-footer-template let-rowCount="rowCount" let-pageSize="pageSize" let-selectedCount="selectedCount" let-curPage="curPage" let-offset="offset" let-isVisible="isVisible">
+        <div class="grow">
+            <p class="text-slate-500 dark:text-zink-200">Showing <b>{{getEndIndex()}}</b> of <b>{{ totalItems }}</b> Results</p>
+        </div>
+        @if(totalItems > 0 && showPagination){
+        <pagination-controls [currentPage]="currentPage" [boundryLinks]="false" previousLabel="Prev" nextLabel="Next" [itemsPerPage]="itemsPerPage" [total]="totalItems" (pageChanged)="onPageChange($event)">
+        </pagination-controls>
+        }
+    </ng-template>
+</ngx-datatable-footer>
             </ngx-datatable>
         </div>
 
