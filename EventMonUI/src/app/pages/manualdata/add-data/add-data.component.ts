@@ -2,7 +2,7 @@ import { Component,ViewChild } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { DataEntryValues, ManualDataShape } from '../../../store/ManualData/manual-data.model';
 import { ManualDataService } from '../../../core/services/eventmonapi/manual-data.service';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { FlatpickrModule } from '../../../Component/flatpickr/flatpickr.module';
 import { LucideAngularModule } from 'lucide-angular';
