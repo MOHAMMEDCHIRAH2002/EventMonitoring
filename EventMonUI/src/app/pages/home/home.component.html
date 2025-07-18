@@ -1,12 +1,12 @@
 <div class="relative w-full h-screen bg-cover bg-center" style="background-image: url('assets/images/background-home.jpg');">
     <!-- Logo en haut à gauche -->
     <div class="absolute top-4 left-4 logo-left">
-        <img src="assets/images/logo-dark.png" alt="Logo CIMAT" class="h-14">
+        <img src="assets/images/logo-dark.png" [alt]="'ALT_TEXT.LOGO_CIMAT' | translate" class="h-14">
     </div>
   
     <!-- Logo en haut à droite -->
     <div class="absolute top-4 right-4">
-        <img src="assets/images/logo-stc.png" alt="Logo CTS" class="h-14">
+        <img src="assets/images/logo-stc.png" [alt]="'ALT_TEXT.LOGO_CTS' | translate" class="h-14">
     </div>
   
     <!-- Liens centraux -->
@@ -14,15 +14,15 @@
         <div class="grid grid-cols-3 gap-8 text-center w-3/4 h-1/4"> <!-- Hauteur de 25% -->
             <!-- Lien vers la page "Gestion des arrêts" -->
             <a [routerLink]="'/events'" class="bg-white bg-opacity-70 px-8 py-4 rounded-lg shadow-lg hover:bg-opacity-90 transition duration-300 ease-in-out cursor-pointer flex items-center justify-center h-full">
-                <span class="text-xl font-semibold text-gray-800">Gestion des arrêts</span>
+                <span class="text-xl font-semibold text-gray-800" [innerHTML]="'HOME.DOWNTIME_MANAGEMENT' | translate"></span>
             </a>
             <!-- Lien vers la page "Gestion des analyses laboratoire" -->
             <a [routerLink]="'/labdata/add'" class="bg-white bg-opacity-70 px-8 py-4 rounded-lg shadow-lg hover:bg-opacity-90 transition duration-300 ease-in-out cursor-pointer flex items-center justify-center h-full">
-                <span class="text-xl font-semibold text-gray-800 whitespace-normal break-words">Gestion des analyses<br>laboratoire</span>
+                <span class="text-xl font-semibold text-gray-800 whitespace-normal break-words" [innerHTML]="'HOME.LAB_ANALYSIS_MANAGEMENT' | translate"></span>
             </a>
             <!-- Lien vers la page "Gestion des données manuelles" -->
             <a [routerLink]="'/manualdata/add'" class="bg-white bg-opacity-70 px-8 py-4 rounded-lg shadow-lg hover:bg-opacity-90 transition duration-300 ease-in-out cursor-pointer flex items-center justify-center h-full">
-                <span class="text-xl font-semibold text-gray-800 whitespace-normal break-words">Gestion des données<br>manuelles</span>
+                <span class="text-xl font-semibold text-gray-800 whitespace-normal break-words" [innerHTML]="'HOME.MANUAL_DATA_MANAGEMENT' | translate"></span>
             </a>
         </div>
     </div>

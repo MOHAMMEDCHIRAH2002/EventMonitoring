@@ -1,9 +1,9 @@
-<app-page-title [title]="'Ajout de données manuelles'" [pagetitle]="'Saisies des donnees manuelles'"></app-page-title>
+<app-page-title [title]="'MANUAL_DATA.PAGE_TITLES.ADD_MANUAL_DATA' | translate" [pagetitle]="'MANUAL_DATA.BREADCRUMBS.MANUAL_DATA_ENTRY' | translate"></app-page-title>
 
 <!-- Equipment Selection Section -->
 <div class="card border-l-4 border-l-blue-500" id="equipmentSelection">
     <div class="grow p-2 bg-blue-50 dark:bg-blue-900/20">
-        <h5 class="text-16 text-blue-700 dark:text-blue-300 font-semibold">Sélection d'Atelier</h5>
+        <h5 class="text-16 text-blue-700 dark:text-blue-300 font-semibold">{{ 'MANUAL_DATA.SECTIONS.WORKSHOP_SELECTION' | translate }}</h5>
     </div>
     <div class="card-body">
         <!-- <div class="grid grid-rows-3 grid-flow-col"> -->
@@ -50,7 +50,7 @@
 <!-- Daily Data Form Section -->
 <div class="card border-l-4 border-l-blue-500 mt-6" id="dailyFormTable">
     <div class="grow p-2 bg-blue-50 dark:bg-blue-900/20">
-        <h5 class="text-16 text-blue-700 dark:text-blue-300 font-semibold">Données Journalières</h5>
+        <h5 class="text-16 text-blue-700 dark:text-blue-300 font-semibold">{{ 'MANUAL_DATA.SECTIONS.DAILY_DATA' | translate }}</h5>
     </div>
     <div class="card-body">
         <form #dailyForm="ngForm" (ngSubmit)="saveEntries()" novalidate>
@@ -89,27 +89,26 @@
                                   'form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200': true,
                                   'border-orange-400 bg-orange-50 dark:bg-orange-900/20': !itemValue.isSet,
                                   'border-green-400 bg-green-50 dark:bg-green-900/20': itemValue.isSet
-                                }" placeholder="Enter your value" (ngModelChange)="onValueChange($event, itemValue)">
+}" placeholder="{{'COMMON.PLACEHOLDER.ENTER_VALUE' | translate}}" (ngModelChange)="onValueChange($event, itemValue)">
                             <div *ngIf="textInput.invalid && textInput.touched" class="text-red-600">
                                 Ce champ est requis .
                             </div>
-
                             }
 
                         </div>
                     </div>
                 </div><!--end col-->
                 } @empty {
-                <li>There are no items.</li>
+                <li>{{ 'MANUAL_DATA.MESSAGES.NO_ITEMS' | translate }}</li>
                 }
             </div>
             <!--end grid-->
             <div class="lg:grid-cols-2 xl:grid-cols-12 gap-2 mt-4">
                 <button type="reset"
-                    class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-700 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Reset</button>
+class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-700 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">{{ 'COMMON.RESET' | translate }}</button>
                 <button type="submit" [disabled]="!dailyForm.valid || hasInvalidEnumValues(dataEntries.values)"
-                    class="text-white btn bg-blue-500 border-blue-500 hover:text-white hover:bg-blue-600 hover:border-blue-600 focus:text-white focus:bg-blue-600 focus:border-blue-600 focus:ring focus:ring-blue-100 active:text-white active:bg-blue-600 active:border-blue-600 active:ring active:ring-blue-100 dark:ring-blue-400/20">Enregistrer
-                    Données Journalières</button>
+                    class="text-white btn bg-blue-500 border-blue-500 hover:text-white hover:bg-blue-600 hover:border-blue-600 focus:text-white focus:bg-blue-600 focus:border-blue-600 focus:ring focus:ring-blue-100 active:text-white active:bg-blue-600 active:border-blue-600 active:ring active:ring-blue-100 dark:ring-blue-400/20">
+					{{ 'MANUAL_DATA.BUTTONS.SAVE_DAILY_DATA' | translate }}</button>
             </div>
         </form>
     </div>
@@ -119,7 +118,7 @@
 @if(hasMonthly) {
 <div class="card border-l-4 border-l-green-500 mt-6" id="monthlyDataTable">
     <div class="grow p-2 bg-green-50 dark:bg-green-900/20">
-        <h5 class="text-16 text-green-700 dark:text-green-300 font-semibold">Données Mensuelles</h5>
+        <h5 class="text-16 text-green-700 dark:text-green-300 font-semibold">{{ 'MANUAL_DATA.SECTIONS.MONTHLY_DATA' | translate }}</h5>
     </div>
     <div class="card-body">
         <form #monthlyForm="ngForm" (ngSubmit)="saveMonthlyEntries()" novalidate>
@@ -171,16 +170,16 @@
                     </div>
                 </div><!--end col-->
                 } @empty {
-                <li>There are no monthly items.</li>
+                <li>{{ 'MANUAL_DATA.MESSAGES.NO_MONTHLY_ITEMS' | translate }}</li>
                 }
             </div>
             <!--end grid-->
             <div class="lg:grid-cols-2 xl:grid-cols-12 gap-2 mt-4">
                 <button type="reset"
-                    class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-700 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Reset</button>
+class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-700 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">{{ 'COMMON.RESET' | translate }}</button>
                 <button type="submit" [disabled]="!monthlyForm.valid"
-                    class="text-white btn bg-green-500 border-green-500 hover:text-white hover:bg-green-600 hover:border-green-600 focus:text-white focus:bg-green-600 focus:border-green-600 focus:ring focus:ring-green-100 active:text-white active:bg-green-600 active:border-green-600 active:ring active:ring-green-100 dark:ring-green-400/20">Enregistrer
-                    Données Mensuelles</button>
+                    class="text-white btn bg-green-500 border-green-500 hover:text-white hover:bg-green-600 hover:border-green-600 focus:text-white focus:bg-green-600 focus:border-green-600 focus:ring focus:ring-green-100 active:text-white active:bg-green-600 active:border-green-600 active:ring active:ring-green-100 dark:ring-green-400/20">
+					{{ 'MANUAL_DATA.BUTTONS.SAVE_MONTHLY_DATA' | translate }}</button>
             </div>
         </form>
     </div>

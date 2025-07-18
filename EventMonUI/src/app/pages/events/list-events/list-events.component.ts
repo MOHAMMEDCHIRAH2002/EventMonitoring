@@ -18,6 +18,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { DataBusService } from '../../../core/services/data-bus.service';
 import { ModalService } from '../../../Component/modals/modal.service';
 import { EventsService } from '../../../core/services/eventmonapi/events.service';
+import { TranslateModule } from '@ngx-translate/core';
 //import { ExcelExportService } from '@slickgrid-universal/excel-export';
 
 import flatpickr from 'flatpickr';
@@ -25,7 +26,7 @@ import flatpickr from 'flatpickr';
 @Component({
   selector: 'app-list-events',
   standalone: true,
-  imports: [CommonModule, PageTitleComponent, CountUpModule, NgxDatatableModule, MDModalModule, FlatpickrModule, LucideAngularModule, FormsModule, NGXPagination, NgSelectModule],
+  imports: [CommonModule, PageTitleComponent, CountUpModule, NgxDatatableModule, MDModalModule, FlatpickrModule, LucideAngularModule, FormsModule, NGXPagination, NgSelectModule, TranslateModule],
   templateUrl: './list-events.component.html',
   styleUrl: './list-events.component.scss',
   providers: [{ provide: LUCIDE_ICONS, multi: true, useValue: new LucideIconProvider(icons) }]
@@ -33,9 +34,6 @@ import flatpickr from 'flatpickr';
 export class ListEventsComponent implements OnInit {
   showPagination: boolean = true;
   paginationKey: number = 0;
-
-
-
 
   currentPage: number = 1;
   itemsPerPage: number = 10;
@@ -79,6 +77,8 @@ export class ListEventsComponent implements OnInit {
     const params = this.route.snapshot.queryParams;
     const eqName = params['eqName'];
     const eqType = params['eqType'];
+
+    // Check if query parameters are present
     if (eqName && eqType) {
       this.selectedEquipment = this.equipments.find(
         x => x.name.toLowerCase() === eqName.toLowerCase() && x.type.toLowerCase() === eqType.toLowerCase()
@@ -169,16 +169,14 @@ export class ListEventsComponent implements OnInit {
   @ViewChild('endInput', { static: true }) endInput!: ElementRef<HTMLInputElement>;
 
   columns = [
-    // { name: '#', prop: 'id' },
-    { name: 'Date de début', prop: 'startTime' },
-    { name: 'Date de fin', prop: 'endTime' },
-    { name: 'Durée (h)', prop: 'duration' },
-    { name: 'Atelier', prop: 'equipment' },
-    { name: 'Status', prop: 'isAcknowledged' },
-    { name: 'Type', prop: 'type' },
-    { name: 'Cause', prop: 'cause' },
-    //{ name: 'Categorie', prop: 'category' },
-    { name: 'Action', prop: 'actions' }
+    { nameKey: 'EVENTS.TABLE.START_TIME', prop: 'startTime' },
+    { nameKey: 'EVENTS.TABLE.END_TIME', prop: 'endTime' },
+    { nameKey: 'EVENTS.TABLE.DURATION', prop: 'duration' },
+    { nameKey: 'EVENTS.TABLE.EQUIPMENT', prop: 'equipment' },
+    { nameKey: 'EVENTS.TABLE.ACKNOWLEDGED', prop: 'isAcknowledged' },
+    { nameKey: 'EVENTS.TABLE.TYPE', prop: 'type' },
+    { nameKey: 'EVENTS.TABLE.CAUSE', prop: 'cause' },
+    { nameKey: 'EVENTS.TABLE.ACTIONS', prop: 'actions' }
   ]
 
   // flatpickrOptions: Options = {

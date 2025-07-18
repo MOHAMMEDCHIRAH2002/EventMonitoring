@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component,ViewChild } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { DataEntryValues, ManualDataShape } from '../../../store/ManualData/manual-data.model';
 import { ManualDataService } from '../../../core/services/eventmonapi/manual-data.service';
@@ -11,13 +11,14 @@ import { CommonModule } from '@angular/common';
 import { ResponseResolver } from '../../../core/services/api.service';
 import { ListDataComponent } from "../list-data/list-data.component";
 import { DataSeries } from '../../../store/Dashboard/dashboard.model';
-import { ViewChild } from '@angular/core';
-import { NgForm } from '@angular/forms';
+
+import { TranslateModule } from '@ngx-translate/core';
+
 
 @Component({
   selector: 'app-add-data',
   standalone: true,
-  imports: [CommonModule, PageTitleComponent, FormsModule, NgSelectModule, FlatpickrModule, LucideAngularModule, ListDataComponent],
+  imports: [CommonModule, PageTitleComponent, FormsModule, NgSelectModule, FlatpickrModule, LucideAngularModule, ListDataComponent, TranslateModule],
   templateUrl: './add-data.component.html',
   styleUrl: './add-data.component.scss'
 })

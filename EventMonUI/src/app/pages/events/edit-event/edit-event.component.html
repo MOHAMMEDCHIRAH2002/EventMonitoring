@@ -1,4 +1,4 @@
-<app-page-title [title]="'Analyse de l’arrêt'" [pagetitle]="'Suivi des arrets'"></app-page-title>
+<app-page-title [title]="'EVENTS.PAGE_TITLES.ADD_EVENT' | translate" [pagetitle]="'EVENTS.BREADCRUMBS.STOP_TRACKING' | translate"></app-page-title>
 <!-- edit-event.component.html -->
 <div class="grid grid-cols-1 xl:grid-cols-12 gap-x-5">
     <div class="xl:col-span-9">
@@ -10,7 +10,7 @@
                         <div class="xl:col-span-6">
                             @if (this.selectedEquipment) {
                             <div >
-                                <label for="selectedEquipment" class="inline-block mb-2 text-base font-medium">Atelier sélectionné</label>
+                                <label for="selectedEquipment" class="inline-block mb-2 text-base font-medium">{{ 'EVENTS.FORM.SELECTED_EQUIPMENT' | translate }}</label>
                                 <input type="text" id="selectedEquipment"
                                     class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200"
                                     [value]="selectedEquipment.name" disabled>
@@ -24,7 +24,7 @@
                         <!-- Category -->
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="category" class="inline-block mb-2 text-base font-medium">Catégorie</label>
+                                <label for="category" class="inline-block mb-2 text-base font-medium">{{ 'EVENTS.FORM.CATEGORY' | translate }}</label>
                                 <div class="relative">
                                     <ng-select [items]="eventCategories" bindLabel="name" [(ngModel)]="selectedEventCategory"
                                         (change)="onEventCategoryChange($event)" name="stopCategory" id="stopCategory">
@@ -40,7 +40,7 @@
                         <!-- Stop Type -->
                         <div class="xl:col-span-6">
                             <div>
-                                <label for="stopType" class="inline-block mb-2 text-base font-medium">Type</label>
+                                <label for="stopType" class="inline-block mb-2 text-base font-medium">{{ 'EVENTS.FORM.TYPE' | translate }}</label>
                                 <div class="relative">
                                     <ng-select [items]="eventTypes" bindLabel="name" [(ngModel)]="selectedEventType"
                                         (change)="onEventTypeChange($event)" name="stopType" id="stopType">
@@ -54,7 +54,7 @@
                         
                         <!-- Stop Cause -->
                         <div class="md:col-span-2 xl:col-span-12">
-                            <label for="stopCause" class="inline-block mb-2 text-base font-medium">Cause de l'arrêt</label>
+                            <label for="stopCause" class="inline-block mb-2 text-base font-medium">{{ 'EVENTS.FORM.STOP_CAUSE' | translate }}</label>
                             <div class="relative">
                                 <ng-select [items]="eventCauses" bindLabel="name" [(ngModel)]="selectedStopCause" disabled="{{this.selectedEventType?.name == this.ARRET_PROGRAMME}}"
                                     (change)="onEventCauseChange()" name="stopCause" id="stopCause">
@@ -74,7 +74,7 @@
                         
                         <!-- Start Time -->
                         <div class="xl:col-span-6">
-                            <label for="startTime" class="inline-block mb-2 text-base font-medium">Date de début</label>
+                            <label for="startTime" class="inline-block mb-2 text-base font-medium">{{ 'EVENTS.FORM.START_DATE' | translate }}</label>
                             <input type="text" name="startTime" id="startTime" [(ngModel)]="formattedStartTime"
                                 
                                 class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200"
@@ -83,7 +83,7 @@
                         
                         <!-- End Time -->
                         <div class="xl:col-span-6">
-                            <label for="endTime" class="inline-block mb-2 text-base font-medium">Date de fin</label>
+                            <label for="endTime" class="inline-block mb-2 text-base font-medium">{{ 'EVENTS.FORM.END_DATE' | translate }}</label>
                             <input type="text" name="endTime" id="endTime" [(ngModel)]="formattedEndTime"
                                 class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200"
                                 placeholder="Select date" disabled>
@@ -92,7 +92,7 @@
                         <!-- Acknowledge -->
                         <div class="xl:col-span-2">
                             <div>
-                                <label for="isAcknowledged" class="inline-block mb-2 text-base font-medium">Aquitter</label>
+                                <label for="isAcknowledged" class="inline-block mb-2 text-base font-medium">{{ 'EVENTS.FORM.ACKNOWLEDGE' | translate }}</label>
                                 <div class="relative inline-block w-12 align-middle transition duration-200 ease-in ltr:mr-2 rtl:ml-2">
                                     <input type="checkbox" id="isAcknowledged"
                                         class="absolute block size-6 transition duration-300 ease-linear border-2 rounded-full appearance-none cursor-pointer border-slate-200 dark:border-zink-500 bg-white/80 dark:bg-zink-400 peer/published checked:bg-white dark:checked:bg-white ltr:checked:right-0 rtl:checked:left-0 checked:bg-none checked:border-green-500 dark:checked:border-green-500 arrow-none"
@@ -101,7 +101,8 @@
                                         class="block h-6 overflow-hidden transition duration-300 ease-linear border rounded-full cursor-pointer border-slate-200 dark:border-zink-500 bg-slate-200 dark:bg-zink-600 peer-checked/published:bg-green-500 peer-checked/published:border-green-500"></label>
                                 </div>
                                 <label for="isAcknowledged"
-                                    class="inline-block font-medium text-15">{{newStopEvent.isAcknowledged ? 'Oui' : 'Non'}}</label>
+                                    class="inline-block font-medium text-15">{{newStopEvent.isAcknowledged?
+                                ('COMMON.YES' | translate):('COMMON.NO' | translate)}}</label>
                             </div>
                         </div>
                         
@@ -110,7 +111,7 @@
 
                             @if (newStopEvent.isAcknowledged) {
                             <div>
-                                <label for="reasonInput" class="inline-block mb-2 text-base font-medium">Commentaire</label>
+                                <label for="reasonInput" class="inline-block mb-2 text-base font-medium">{{ 'EVENTS.FORM.REASON' | translate }}</label>
                                 <textarea
                                     class="form-input border-slate-200 dark:border-zink-500 focus:outline-none focus:border-custom-500 disabled:bg-slate-100 dark:disabled:bg-zink-600 disabled:border-slate-300 dark:disabled:border-zink-500 dark:disabled:text-zink-200 disabled:text-slate-500 dark:text-zink-100 dark:bg-zink-700 dark:focus:border-custom-800 placeholder:text-slate-400 dark:placeholder:text-zink-200"
                                     id="reasonInput" name="comment" rows="3" [(ngModel)]="newStopEvent.comment"></textarea>
@@ -119,9 +120,9 @@
                         </div>
                     </div><!--end grid-->
                     <div class="flex justify-end gap-2 mt-4">
-                        <button type="button" (click)="loadEventsReport()" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-700 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Annuler</button>
+                        <button type="button" (click)="loadEventsReport()" class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-700 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">{{ 'COMMON.RESET' | translate }}</button>
                         <button type="submit"
-                            class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100">Save</button>
+                            class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100">{{ 'COMMON.SAVE' | translate }}</button>
                     </div>
                 </form>
             </div>

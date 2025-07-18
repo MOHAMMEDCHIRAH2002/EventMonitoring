@@ -4,12 +4,12 @@ import { MenuItem } from "./menu.model";
 export const MENU: MenuItem[] = [
     {
         id: 1,
-        label: 'menu',
+        label: 'MENU.TITLE', // Changed to translation key
         isTitle: true,
     },
     {
         id: 1.1,
-        label: 'Gestion des arrêts',
+        label: 'MENU.DOWNTIME_MANAGEMENT', // Changed to translation key
         icon: 'wrench',
         link: '/events',
         parentId: 1,
@@ -17,7 +17,7 @@ export const MENU: MenuItem[] = [
     },
     {
         id: 1.2,
-        label: 'Dashboard',
+        label: 'MENU.DASHBOARD', // Changed to translation key
         icon: 'bar-chart-4',
         link: '/dashboard',
         parentId: 1,
@@ -25,7 +25,7 @@ export const MENU: MenuItem[] = [
     },
     {
         id: 1.3,
-        label: 'Gestion des analyses laboratoire',
+        label: 'MENU.LAB_ANALYSIS_MANAGEMENT', // Changed to translation key
         icon: 'sheet',
         link: '/labdata/add',
         parentId: 1,
@@ -33,7 +33,7 @@ export const MENU: MenuItem[] = [
     },
     {
         id: 1.4,
-        label: 'Gestion des données manuelles',
+        label: 'MENU.MANUAL_DATA_MANAGEMENT', // Changed to translation key
         icon: 'pen',
         link: '/manualdata/add',
         parentId: 1,    
@@ -41,7 +41,7 @@ export const MENU: MenuItem[] = [
     },
     {
         id: 1.5,
-        label: 'help',
+        label: 'MENU.HELP', // Changed to translation key
         icon: 'messages-square',
         link: '/apps-chat',
         parentId: 1
