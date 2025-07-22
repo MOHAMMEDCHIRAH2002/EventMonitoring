@@ -334,7 +334,8 @@
     "PROFILE": {
       "VIEW_PROFILE": "View Profile",
       "ACCOUNT_SETTINGS": "Account Settings",
-      "LOGOUT": "Logout"
+      "LOGOUT": "Logout",
+      "WELCOME":"Welcome to EventMon"
     }
   },
   "CHART-DASHBOARD":{

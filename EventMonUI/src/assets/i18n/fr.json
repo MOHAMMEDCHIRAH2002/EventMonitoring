@@ -332,7 +332,8 @@
     "PROFILE": {
       "VIEW_PROFILE": "Voir le profil",
       "ACCOUNT_SETTINGS": "Paramètres du compte",
-      "LOGOUT": "Déconnexion"
+      "LOGOUT": "Déconnexion",
+      "WELCOME":"Bienvenue sur EventMon"
     }
   },
   "CHART-DASHBOARD":{

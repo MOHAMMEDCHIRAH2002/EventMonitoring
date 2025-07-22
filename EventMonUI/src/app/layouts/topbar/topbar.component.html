@@ -160,7 +160,7 @@
                             </div>
                         </button>
                         <div mndropdownMenu class="absolute z-50 p-4 ltr:text-left rtl:text-right bg-white rounded-md shadow-md !top-4 dropdown-menu min-w-[14rem] dark:bg-zink-600" aria-labelledby="dropdownMenuButton">
-                            <h6 class="mb-2 text-sm font-normal text-slate-500 dark:text-zink-300">Welcome to EventMon</h6>
+                            <h6 class="mb-2 text-sm font-normal text-slate-500 dark:text-zink-300">{{'TOPBAR.PROFILE.WELCOME' |translate}}</h6>
                             <a href="javascript:void(0);" class="flex gap-3 mb-3">
                                 <div class="relative inline-block shrink-0">
                                     <div class="rounded bg-slate-100 dark:bg-zink-500">
@@ -175,7 +175,7 @@
                             </a>
                             <ul>
                                 <li>
-                                    <a class="block ltr:pr-4 rtl:pl-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item hover:text-custom-500 focus:text-custom-500 dark:text-zink-200 dark:hover:text-custom-500 dark:focus:text-custom-500" routerLink="/pages-account"><lucide-angular name="user" [class]="'inline-block size-4 ltr:mr-2 rtl:ml-2'"></lucide-angular> Profile</a>
+                                    <a class="block ltr:pr-4 rtl:pl-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item hover:text-custom-500 focus:text-custom-500 dark:text-zink-200 dark:hover:text-custom-500 dark:focus:text-custom-500" routerLink="/pages-account"><lucide-angular name="user" [class]="'inline-block size-4 ltr:mr-2 rtl:ml-2'"></lucide-angular> {{'TOPBAR.PROFILE.VIEW_PROFILE' | translate}}</a>
                                 </li>
                                 <!-- <li>
                                     <a class="block ltr:pr-4 rtl:pl-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item hover:text-custom-500 focus:text-custom-500 dark:text-zink-200 dark:hover:text-custom-500 dark:focus:text-custom-500" routerLink="/apps-mailbox"><lucide-angular name="mail" [class]="'inline-block size-4 ltr:mr-2 rtl:ml-2'"></lucide-angular> Inbox <span class="inline-flex items-center justify-center size-5 ltr:ml-2 rtl:mr-2 text-[11px] font-medium border rounded-full text-white bg-red-500 border-red-500">15</span></a>
@@ -185,7 +185,7 @@
                                 </li>
                                -->
                                 <li class="pt-2 mt-2 border-t border-slate-200 dark:border-zink-500">
-                                    <a class="block ltr:pr-4 rtl:pl-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item hover:text-custom-500 focus:text-custom-500 dark:text-zink-200 dark:hover:text-custom-500 dark:focus:text-custom-500" routerLink="/auth-logout-basic"><lucide-angular name="log-out" [class]="'inline-block size-4 ltr:mr-2 rtl:ml-2'"></lucide-angular> Sign Out</a>
+                                    <a class="block ltr:pr-4 rtl:pl-4 py-1.5 text-base font-medium transition-all duration-200 ease-linear text-slate-600 dropdown-item hover:text-custom-500 focus:text-custom-500 dark:text-zink-200 dark:hover:text-custom-500 dark:focus:text-custom-500" routerLink="/auth-logout-basic"><lucide-angular name="log-out" [class]="'inline-block size-4 ltr:mr-2 rtl:ml-2'"></lucide-angular>{{'TOPBAR.PROFILE.LOGOUT' | translate}}</a>
                                 </li>
                             </ul>
                         </div>

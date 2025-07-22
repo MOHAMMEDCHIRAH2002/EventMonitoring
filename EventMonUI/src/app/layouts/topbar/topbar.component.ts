@@ -5,7 +5,7 @@ import { LUCIDE_ICONS, LucideAngularModule, LucideIconProvider, Route, icons } f
 import { MnDropdownComponent } from '../../Component/dropdown';
 import { LanguageService } from '../../core/services/language.service';
 import { CookieService } from 'ngx-cookie-service';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Store } from '@ngrx/store';
 import { getLayout, getLayoutmode, getSidebarcolor, getSidebarsize, getTopbarcolor } from '../../store/layout/layout-selector';
 import { changeMode, changesidebarcolor, changesidebarsize, changetopbarcolor } from '../../store/layout/layout-action';
@@ -19,7 +19,7 @@ import { User } from '../../store/Authentication/auth.models';
 @Component({
   selector: 'app-topbar',
   standalone: true,
-  imports: [DrawerModule, MnDropdownComponent, LucideAngularModule, SimplebarAngularModule, RouterModule, CommonModule],
+  imports: [DrawerModule, MnDropdownComponent, LucideAngularModule, SimplebarAngularModule, RouterModule, CommonModule,TranslateModule],
   templateUrl: './topbar.component.html',
   styleUrl: './topbar.component.scss',
   schemas: [CUSTOM_ELEMENTS_SCHEMA,],
