@@ -15,13 +15,14 @@ import { AvailabilityChartComponent } from "../../Component/availability-chart/a
 import { DataSeries } from '../../store/Dashboard/dashboard.model';
 import { Options } from 'flatpickr/dist/types/options';
 import { ParetoChartComponent } from "../../Component/pareto-chart/pareto-chart.component";
+import { TranslateModule } from '@ngx-translate/core';
 
 Chart.register(...registerables);
 
 @Component({
   selector: 'app-chart-dashboard',
   standalone: true,
-  imports: [CommonModule, PageTitleComponent, FlatpickrModule, LucideAngularModule, FormsModule, NgSelectModule, NgApexchartsModule, AvailabilityChartComponent, ParetoChartComponent],
+  imports: [CommonModule, PageTitleComponent, FlatpickrModule, LucideAngularModule, FormsModule, NgSelectModule, NgApexchartsModule, AvailabilityChartComponent, ParetoChartComponent,TranslateModule],
   templateUrl: './chart-dashboard.component.html',
   styleUrl: './chart-dashboard.component.scss'
 })

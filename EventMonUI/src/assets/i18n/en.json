@@ -292,7 +292,12 @@
     },
     "BUTTONS": {
       "ADD_ANALYSIS": "Add Analysis",
-      "ADD_LINE": "Add Line"
+      "ADD_LINE": "Add Line",
+      "SAVE":"Save",
+      "RESET":"Reset"
+    },
+    "FILTERS":{
+      "WORKSHOP":"Workshop"
     }
   },
   "MANUAL_DATA": {
@@ -330,6 +335,17 @@
       "VIEW_PROFILE": "View Profile",
       "ACCOUNT_SETTINGS": "Account Settings",
       "LOGOUT": "Logout"
+    }
+  },
+  "CHART-DASHBOARD":{
+    "PAGE_TITLES":{
+      "CHART-DASHBOARD":"Dashboard"
+    },
+    "BREADCRUMBS": {
+      "CHART-DASHBOARD": "Daily Dashboard"
+    },
+    "FILTERS":{
+      "WORKSHOP":"Workshop"
     }
   }
 }

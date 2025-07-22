@@ -15,10 +15,11 @@ import { ExcelExportService } from '@slickgrid-universal/excel-export';
 
 import { SlickGridService } from '../../../core/helpers/slickgrid.helper';
 import { ResponseResolver } from '../../../core/services/api.service';
+import { TranslateModule } from '@ngx-translate/core';
 @Component({
   selector: 'app-add-labdata',
   standalone: true,
-  imports: [PageTitleComponent, FormsModule, NgSelectModule, FlatpickrModule, LucideAngularModule, AngularSlickgridModule],
+  imports: [PageTitleComponent, FormsModule, NgSelectModule, FlatpickrModule, LucideAngularModule, AngularSlickgridModule,TranslateModule],
   templateUrl: './add-labdata.component.html',
   styleUrl: './add-labdata.component.scss'
 })

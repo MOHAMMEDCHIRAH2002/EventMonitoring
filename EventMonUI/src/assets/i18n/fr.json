@@ -290,7 +290,12 @@
     },
     "BUTTONS": {
       "ADD_ANALYSIS": "Ajouter une analyse",
-      "ADD_LINE": "Ajouter une ligne"
+      "ADD_LINE": "Ajouter une ligne",
+      "SAVE":"Enregistrer",
+      "RESET":"Réinitialiser"
+    },
+    "FILTERS":{
+      "WORKSHOP":"Atelier"
     }
   },
   "MANUAL_DATA": {
@@ -328,6 +333,17 @@
       "VIEW_PROFILE": "Voir le profil",
       "ACCOUNT_SETTINGS": "Paramètres du compte",
       "LOGOUT": "Déconnexion"
+    }
+  },
+  "CHART-DASHBOARD":{
+    "PAGE_TITLES":{
+      "CHART-DASHBOARD":"Tableau de bord"
+    },
+    "BREADCRUMBS": {
+      "CHART-DASHBOARD": "Tableau de bord mensuel"
+    },
+    "FILTERS":{
+      "WORKSHOP":"Atelier"
     }
   }
 }

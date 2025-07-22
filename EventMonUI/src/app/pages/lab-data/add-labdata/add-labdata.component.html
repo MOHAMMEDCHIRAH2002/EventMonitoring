@@ -1,4 +1,4 @@
-<app-page-title [title]="'Ajout d’analyses laboratoire'" [pagetitle]="'Saisies des donnees manuelles'"></app-page-title>
+<app-page-title [title]="'LAB_DATA.PAGE_TITLES.ADD_LAB_DATA' |translate" [pagetitle]="'LAB_DATA.BREADCRUMBS.MANUAL_DATA_ENTRY' |translate"></app-page-title>
 
 <div class="card" id="ordersTable">
     <div class="card-body">
@@ -9,11 +9,11 @@
                     @if(dropdownOptions[$index]?.length > 0){
 
                     <div class="md:w-2/5">
-                        <label for="inputValue" class="inline-block mb-2 text-base font-medium">{{header}}</label>
+                        <label for="inputValue" class="inline-block mb-2 text-base font-medium">{{'LAB_DATA.FILTERS.WORKSHOP' | translate}}</label>
                     </div>
                     <div class="md:w-3/5">
                         <ng-select [items]="dropdownOptions[$index]" [(ngModel)]="selectedValues[$index]"
-                            [placeholder]="'Choose ' + header" (change)="onDropdownChange($index, header, $event)">
+                        [placeholder]="'Choose ' + ('LAB_DATA.FILTERS.WORKSHOP' | translate)" (change)="onDropdownChange($index, header, $event)">
                             <ng-template ng-optgroup-tmp let-item="item">
                                 {{ item }}
                             </ng-template>
@@ -38,7 +38,7 @@
                     <button type="button" (click)="addNewItem()" type="button"
                         class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20"><lucide-angular
                             name="plus" [class]="'inline-block size-4'"></lucide-angular> <span class="align-middle">
-                            Ajouter une analyse</span></button>
+                            {{'LAB_DATA.BUTTONS.ADD_ANALYSIS' | translate }}</span></button>
                 </div>
             </div>}
 
@@ -94,9 +94,9 @@
         <!--end grid-->
         <div class="lg:grid-cols-2 xl:grid-cols-12 gap-2 mt-4">
             <button type="reset"
-                class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-700 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">Reset</button>
+                class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-red-500 focus:bg-red-100 active:text-red-500 active:bg-red-100 dark:bg-zink-700 dark:hover:bg-red-500/10 dark:focus:bg-red-500/10 dark:active:bg-red-500/10">{{"LAB_DATA.BUTTONS.RESET" | translate}}</button>
             <button type="button" (click)="saveEntries()"
-                class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">Enregistrer</button>
+                class="text-white btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">{{"LAB_DATA.BUTTONS.SAVE" |translate}}</button>
         </div>
         }
         <!-- </div> -->
