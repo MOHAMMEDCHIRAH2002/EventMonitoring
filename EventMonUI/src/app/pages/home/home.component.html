@@ -4,10 +4,37 @@
         <img src="assets/images/logo-dark.png" [alt]="'ALT_TEXT.LOGO_CIMAT' | translate" class="h-14">
     </div>
   
-    <!-- Logo en haut à droite -->
-    <div class="absolute top-4 right-4">
-        <img src="assets/images/logo-stc.png" [alt]="'ALT_TEXT.LOGO_CTS' | translate" class="h-14">
+    <!-- Logo + Langue en haut à droite -->
+<div class="absolute top-4 right-4 flex items-center gap-3">
+  
+    <!-- Bouton langue -->
+    <div mndropdown [placement]="'bottom-start'" class="relative flex items-center dropdown h-header">
+      <button mndropdownToggle type="button"
+        class="inline-flex justify-center items-center p-0 text-topbar-item transition-all size-[37.5px] duration-200 ease-linear bg-topbar rounded-md dropdown-toggle btn hover:bg-topbar-item-bg-hover hover:text-topbar-item-hover group-data-[topbar=dark]:bg-topbar-dark group-data-[topbar=dark]:hover:bg-topbar-item-bg-hover-dark group-data-[topbar=dark]:hover:text-topbar-item-hover-dark group-data-[topbar=brand]:bg-topbar-brand group-data-[topbar=brand]:hover:bg-topbar-item-bg-hover-brand group-data-[topbar=brand]:hover:text-topbar-item-hover-brand group-data-[topbar=dark]:dark:bg-zink-700 group-data-[topbar=dark]:dark:hover:bg-zink-600 group-data-[topbar=dark]:dark:text-zink-500 group-data-[topbar=dark]:dark:hover:text-zink-50"
+        id="flagsDropdown">
+        <img [src]="flagvalue" alt="language" id="header-lang-img" class="h-5 rounded-sm">
+      </button>
+  
+      <div mndropdownMenu
+        class="absolute z-50 p-4 ltr:text-left rtl:text-right bg-white rounded-md shadow-md !top-4 dropdown-menu min-w-[10rem] flex flex-col gap-4 dark:bg-zink-600"
+        aria-labelledby="flagsDropdown">
+        <ng-container *ngFor="let item of listLang">
+          <a href="javascript:void(0);" class="flex items-center gap-3 group/items language"
+            (click)="setLanguage(item.text, item.lang, item.flag)">
+            <img [src]="item.flag" alt="" class="object-cover h-4 rounded-full">
+            <h6
+              class="transition-all duration-200 ease-linear font-15medium text-slate-600 dark:text-zink-200 group-hover/items:text-custom-500">
+              {{ item.text }}
+            </h6>
+          </a>
+        </ng-container>
+      </div>
     </div>
+  
+    <!-- Logo STC -->
+    <img src="assets/images/logo-stc.png" [alt]="'ALT_TEXT.LOGO_CTS' | translate" class="h-14">
+  </div>
+  
   
     <!-- Liens centraux -->
     <div class="flex justify-center items-center h-full">

@@ -80,7 +80,7 @@
                             </ng-select>
                             <div *ngIf="(enumInput.touched || enumInput.dirty) && isInvalidEnumValue(itemValue.value)"
                                 class="text-red-600 text-sm mt-1">
-                                Veuillez choisir une valeur correcte (autre que "None" ou "Aucun").
+                                {{ 'VALIDATION.INVALID_ENUM' | translate }}
                             </div>
                             }
                             @else {
@@ -91,7 +91,7 @@
                                   'border-green-400 bg-green-50 dark:bg-green-900/20': itemValue.isSet
 }" placeholder="{{'COMMON.PLACEHOLDER.ENTER_VALUE' | translate}}" (ngModelChange)="onValueChange($event, itemValue)">
                             <div *ngIf="textInput.invalid && textInput.touched" class="text-red-600">
-                                Ce champ est requis .
+                                {{ 'VALIDATION.REQUIRED_FIELD' | translate }}
                             </div>
                             }
 
@@ -150,7 +150,7 @@ class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-
                             <!-- Affiche une erreur si valeur non valide -->
                             <div *ngIf="(enumInput.touched || enumInput.dirty) && isInvalidEnumValue(itemValue.value)"
                                 class="text-red-600">
-                                Veuillez choisir une valeur correcte (autre que "None" ou "Aucun").
+                                {{ 'VALIDATION.INVALID_ENUM' | translate }}
                             </div>
 
                             }
@@ -162,7 +162,7 @@ class="text-red-500 bg-white btn hover:text-red-500 hover:bg-red-100 focus:text-
                                   'border-green-400 bg-green-50 dark:bg-green-900/20': itemValue.isSet
                                 }" placeholder="Enter your value" (ngModelChange)="onValueChange($event, itemValue)">
                             <div *ngIf="textInput.invalid && textInput.touched" class="text-red-600">
-                                Ce champ est requis .
+                                {{ 'VALIDATION.REQUIRED_FIELD' | translate }}
                             </div>
                             }
 

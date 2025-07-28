@@ -336,6 +336,10 @@
       "WELCOME":"Bienvenue sur EventMon"
     }
   },
+  "VALIDATION": {
+    "INVALID_ENUM": "Veuillez choisir une valeur correcte (autre que 'None' ou 'Aucun').",
+    "REQUIRED_FIELD": "Ce champ est requis."
+  },
   "CHART-DASHBOARD":{
     "PAGE_TITLES":{
       "CHART-DASHBOARD":"Tableau de bord"

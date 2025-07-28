@@ -338,6 +338,10 @@
       "WELCOME":"Welcome to EventMon"
     }
   },
+  "VALIDATION": {
+    "INVALID_ENUM": "Please choose a valid value (other than 'None' or 'Aucun').",
+    "REQUIRED_FIELD": "This field is required."
+  },
   "CHART-DASHBOARD":{
     "PAGE_TITLES":{
       "CHART-DASHBOARD":"Dashboard"
