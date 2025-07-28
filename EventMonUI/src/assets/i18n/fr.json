@@ -350,5 +350,21 @@
     "FILTERS":{
       "WORKSHOP":"Atelier"
     }
+  },
+  "LOGIN": {
+    "WELCOME": "Bienvenue !",
+    "SIGIN_DESCRIPTION": "Connectez-vous pour continuer vers l'application.",
+    "SIGNIN_BUTTON": "Se connecter",
+    "ALERT": {
+      "SIGNIN_SUCCESS": "Vous vous êtes <b>connecté</b> avec succès."
+    }
+  },
+  "LOGOUT":{
+    "WELCOME":"Vous êtes deconnecté",
+    "LOGOUT_DESCRIPTION":"Connectez-vous pour continuer vers l'application.",
+    "SIGNIN_BUTTON":"Se connecter",
+    "ALERT": {
+      "SIGNIN_SUCCESS": "Vous êtes <b>connecté</b> avec succès."
+    }
   }
 }

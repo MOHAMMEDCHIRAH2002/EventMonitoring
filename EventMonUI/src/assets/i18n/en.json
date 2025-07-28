@@ -352,5 +352,21 @@
     "FILTERS":{
       "WORKSHOP":"Workshop"
     }
+  },
+  "LOGIN":{
+    "WELCOME":"Welcome Back !",
+    "SIGIN_DESCRIPTION":"Sign in to continue to The application.",
+    "SIGNIN_BUTTON":"Sign in",
+    "ALERT": {
+      "SIGNIN_SUCCESS": "You have <b>successfully</b> signed in."
+    }
+  },
+  "LOGOUT":{
+    "WELCOME":"You are Logged Out",
+    "LOGOUT_DESCRIPTION":"Sign in to continue to The application.",
+    "SIGNIN_BUTTON":"Sign in",
+    "ALERT": {
+      "SIGNIN_SUCCESS": "You have <b>successfully</b> signed in."
+    }
   }
 }

@@ -1,5 +1,27 @@
 <body class="flex items-center justify-center min-h-screen py-16 lg:py-10 bg-slate-50 dark:bg-zink-800 dark:text-zink-100 font-public">
-
+    <div class="absolute top-4 right-4 z-50">
+        <div mndropdown [placement]="'bottom-start'" class="relative flex items-center dropdown h-header">
+            <button mndropdownToggle type="button"
+                class="inline-flex justify-center items-center p-0 text-topbar-item transition-all size-[37.5px] duration-200 ease-linear bg-blue-500 rounded-md dropdown-toggle btn hover:bg-blue-500 hover:text-topbar-item-hover group-data-[topbar=dark]:bg-topbar-dark group-data-[topbar=dark]:hover:bg-topbar-item-bg-hover-dark group-data-[topbar=dark]:hover:text-topbar-item-hover-dark group-data-[topbar=brand]:bg-topbar-brand group-data-[topbar=brand]:hover:bg-topbar-item-bg-hover-brand group-data-[topbar=brand]:hover:text-topbar-item-hover-brand group-data-[topbar=dark]:dark:bg-zink-700 group-data-[topbar=dark]:dark:hover:bg-zink-600 group-data-[topbar=dark]:dark:text-zink-500 group-data-[topbar=dark]:dark:hover:text-zink-50"
+                id="flagsDropdown">
+                <img [src]="flagvalue" alt="language" id="header-lang-img" class="h-5 rounded-sm">
+            </button>
+            <div mndropdownMenu
+                class="absolute z-50 p-4 ltr:text-left rtl:text-right bg-white rounded-md shadow-md !top-4 dropdown-menu min-w-[10rem] flex flex-col gap-4 dark:bg-zink-600"
+                aria-labelledby="flagsDropdown">
+                <ng-container *ngFor="let item of listLang">
+                    <a href="javascript:void(0);" class="flex items-center gap-3 group/items language"
+                        (click)="setLanguage(item.text, item.lang, item.flag)">
+                        <img [src]="item.flag" alt="" class="object-cover h-4 rounded-full">
+                        <h6
+                            class="transition-all duration-200 ease-linear font-15medium text-slate-600 dark:text-zink-200 group-hover/items:text-custom-500">
+                            {{ item.text }}
+                        </h6>
+                    </a>
+                </ng-container>
+            </div>
+        </div>
+    </div>
     <div class="relative">
         <div class="absolute hidden opacity-50 ltr:-left-16 rtl:-right-16 -top-10 md:block">
             <svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 125 316" width="125" height="316">
@@ -52,11 +74,11 @@
                     <div class="mb-4 text-center">
                         <lucide-angular name="log-out" [class]="'size-6 mx-auto text-purple-500 fill-purple-100'"></lucide-angular>
                     </div>
-                    <h4 class="mb-2 text-custom-500 dark:text-custom-500">You are Logged Out</h4>
-                    <p class="mb-8 text-slate-500 dark:text-zink-200">Thank you for using tailwick admin template</p>
+                    <h4 class="mb-2 text-custom-500 dark:text-custom-500">{{'LOGOUT.WELCOME'|translate }}</h4>
+                    <p class="mb-8 text-slate-500 dark:text-zink-200">{{'LOGOUT.LOGOUT_DESCRIPTION' | translate}}</p>
                 </div>
 
-                <a (click)="logout()" class="w-full text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">Sign In</a>
+                <a (click)="logout()" class="w-full text-white transition-all duration-200 ease-linear btn bg-custom-500 border-custom-500 hover:text-white hover:bg-custom-600 hover:border-custom-600 focus:text-white focus:bg-custom-600 focus:border-custom-600 focus:ring focus:ring-custom-100 active:text-white active:bg-custom-600 active:border-custom-600 active:ring active:ring-custom-100 dark:ring-custom-400/20">{{'LOGIN.SIGNIN_BUTTON' |translate}}</a>
             </div>
         </div>
     </div>
