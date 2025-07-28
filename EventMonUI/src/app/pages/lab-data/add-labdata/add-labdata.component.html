@@ -9,11 +9,11 @@
                     @if(dropdownOptions[$index]?.length > 0){
 
                     <div class="md:w-2/5">
-                        <label for="inputValue" class="inline-block mb-2 text-base font-medium">{{'LAB_DATA.FILTERS.WORKSHOP' | translate}}</label>
+                        <label for="inputValue" class="inline-block mb-2 text-base font-medium">{{header}}</label>
                     </div>
                     <div class="md:w-3/5">
                         <ng-select [items]="dropdownOptions[$index]" [(ngModel)]="selectedValues[$index]"
-                        [placeholder]="'Choose ' + ('LAB_DATA.FILTERS.WORKSHOP' | translate)" (change)="onDropdownChange($index, header, $event)">
+                        [placeholder]="'Choose ' + header" (change)="onDropdownChange($index, header, $event)">
                             <ng-template ng-optgroup-tmp let-item="item">
                                 {{ item }}
                             </ng-template>
