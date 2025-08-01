@@ -57,6 +57,19 @@ export class AddDataComponent {
 
   async saveEntries() {
 
+    // Validation améliorée : marquer tous les champs comme touchés pour afficher les erreurs
+    if (this.dailyFormRef && this.dailyFormRef.form) {
+      Object.keys(this.dailyFormRef.form.controls).forEach(field => {
+        const control = this.dailyFormRef.form.controls[field];
+        control.markAsTouched({ onlySelf: true });
+        control.markAsDirty({ onlySelf: true });
+      });
+      // Si le formulaire est invalide, on arrête ici
+      if (this.dailyFormRef.invalid || this.hasInvalidEnumValues(this.dataEntries.values)) {
+        return;
+      }
+    }
+
     const query$ = this.apiService.saveEntries(this.dataEntries);
     const data = await this.apiResolver.Process(query$);
 
@@ -68,6 +81,19 @@ export class AddDataComponent {
 
 
   async saveMonthlyEntries() {
+
+    // Validation améliorée : marquer tous les champs comme touchés pour afficher les erreurs
+    if (this.monthlyFormRef && this.monthlyFormRef.form) {
+      Object.keys(this.monthlyFormRef.form.controls).forEach(field => {
+        const control = this.monthlyFormRef.form.controls[field];
+        control.markAsTouched({ onlySelf: true });
+        control.markAsDirty({ onlySelf: true });
+      });
+      // Si le formulaire est invalide, on arrête ici
+      if (this.monthlyFormRef.invalid || this.hasInvalidEnumValues(this.dataEntriesMonthly.values)) {
+        return;
+      }
+    }
 
     const query$ = this.apiService.saveEntries(this.dataEntriesMonthly);
     const data = await this.apiResolver.Process(query$);
