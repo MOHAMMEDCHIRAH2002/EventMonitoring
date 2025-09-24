@@ -70,8 +70,26 @@ export class AddDataComponent {
       }
     }
 
+    for (let item of this.dataEntries.values) {
+      if (item.type !== 'AFEnumerationValue') {
+        const parsedValue = this.parseToNumber(item.value);
+        if (parsedValue === null) {
+          alert(`Valeur invalide pour le champ "${item.attribute}"`);
+          return;
+        }
+        // Remplacer la valeur par le nombre valide
+        item.value = parsedValue;
+      }
+    }
+
     const query$ = this.apiService.saveEntries(this.dataEntries);
     const data = await this.apiResolver.Process(query$);
+
+    this.dataEntries.values.forEach(item => {
+      if (item.type !== 'AFEnumerationValue' && item.value !== null && item.value !== undefined) {
+        item.value =parseFloat(item.value).toFixed(2); // Deux chiffres après la virgule
+      }
+    });
 
     let query = `Element:{Name:'${this.selectedShape.name}'} Category:'Données Journallières'`;
     this.LastValues = [];
@@ -95,8 +113,26 @@ export class AddDataComponent {
       }
     }
 
+    for (let item of this.dataEntriesMonthly.values) {
+      if (item.type !== 'AFEnumerationValue') {
+        const parsedValue = this.parseToNumber(item.value);
+        if (parsedValue === null) {
+          alert(`Valeur invalide pour le champ "${item.attribute}"`);
+          return;
+        }
+        // Remplacer la valeur par le nombre valide
+        item.value = parsedValue;
+      }
+    }
+
     const query$ = this.apiService.saveEntries(this.dataEntriesMonthly);
     const data = await this.apiResolver.Process(query$);
+
+    this.dataEntriesMonthly.values.forEach(item => {
+      if (item.type !== 'AFEnumerationValue' && item.value !== null && item.value !== undefined) {
+        item.value =parseFloat(item.value).toFixed(2); // Deux chiffres après la virgule
+      }
+    });
 
     let query = `Element:{Name:'${this.selectedShape.name}'} Category:'Données Journallières'`;
     this.LastValues = [];
@@ -130,6 +166,16 @@ export class AddDataComponent {
       });
     }
 
+    this.dataEntries.values.forEach(item => {
+      if (item.type !== 'AFEnumerationValue' && item.value != null && item.value !== '') {
+        const num = this.parseToNumber(item.value.toString());
+        if (num !== null) {
+          item.value = num.toFixed(2); // Toujours 2 chiffres après la virgule
+        }
+      }
+    });
+
+
     let queryMonthly = `Element:{Name:'${this.selectedShape.name}'} Category:'Données Mensuelles'`;
     //const entriesQueryMonthly$ = this.apiService.getEntries(query);
     const queryMonthly$ = this.apiService.getEntries(queryMonthly);
@@ -145,6 +191,15 @@ export class AddDataComponent {
         }
       });
     }
+
+    this.dataEntriesMonthly.values.forEach(item => {
+      if (item.type !== 'AFEnumerationValue' && item.value != null && item.value !== '') {
+        const num = this.parseToNumber(item.value.toString());
+        if (num !== null) {
+          item.value = num.toFixed(2);
+        }
+      }
+    });
 
     this.LastValues = [];
     const query2$ = this.apiService.getLastEntries(query);
@@ -203,6 +258,26 @@ export class AddDataComponent {
       this.isInvalidEnumValue(item.value)
     );
   }
+  
+  parseToNumber(value: any): number | null {
+    if (value === null || value === undefined || value === '') return null;
+  
+    
+    const stringValue = value.toString().trim();
+  
+  
+    const numberRegex = /^-?\d+([.,]\d+)?$/;
+  
+    if (!numberRegex.test(stringValue)) {
+      return null; 
+    }
+  
+    
+    const normalized = stringValue.replace(',', '.');
+  
+    return parseFloat(normalized);
+  }
+  
   
 
 
